@@ -158,19 +158,29 @@ test('both WhatsApp links open the bot chat with #help', () => {
   }
 });
 
-test('privacy lists the short points', () => {
-  const en = page('/privacy/');
-  for (const point of [/does not keep your photos, videos, or messages/, /coded form of your number/, /24 hours/]) {
-    assert.match(en, point);
-  }
-  assert.doesNotMatch(en, /400 days/);
-  const id = page('/id/privacy/');
-  for (const point of [/tidak menyimpan foto, video, atau pesan/, /bentuk kode/, /24 jam/]) {
-    assert.match(id, point);
-  }
-  assert.doesNotMatch(id, /400 hari/);
-  for (const path of ['/privacy/', '/id/privacy/']) {
-    assert.ok(!/HMAC|30 MB|fxtwitter|VPN/.test(page(path)), `${path} still holds technical detail`);
+test('the privacy page, FAQ and description explain contact use and media retention', () => {
+  const notices = {
+    '/': [
+      'We may save your number to share bot updates via WhatsApp Status.',
+      'We may cache media from Instagram, TikTok, X, YouTube, Reddit and Threads for up to 7 days.',
+    ],
+    '/id/': [
+      'Kami bisa menyimpan nomor kamu untuk berbagi kabar tentang bot lewat Status WhatsApp.',
+      'Kami bisa menyimpan sementara media dari Instagram, TikTok, X, YouTube, Reddit, dan Threads hingga 7 hari.',
+    ],
+  };
+  for (const [home, notice] of Object.entries(notices)) {
+    const path = `${home}privacy/`;
+    const document = dom(path);
+    const points = [...document.querySelectorAll('article li')].map(item => item.textContent);
+    assert.deepEqual(points.slice(0, 2), notice);
+    const summary = notice.join(' ');
+    const link = dom(home).querySelector(`.faq-list a[href="${path}"]`);
+    assert.equal(link.textContent, home === '/' ? 'See Privacy.' : 'Baca Privasi.');
+    assert.equal(link.closest('p').textContent.trim(), `${summary} ${link.textContent}`);
+    assert.equal(document.querySelector('meta[name="description"]').content, summary);
+    assert.match(page(path), home === '/' ? /24 hours/ : /24 jam/);
+    assert.doesNotMatch(page(path), /400 days|400 hari|HMAC|30 MB|fxtwitter|VPN/);
   }
 });
 
@@ -407,6 +417,7 @@ test('landing page has a short hero, three selectable examples and five faq rows
       assert.ok(row.querySelector('summary')?.textContent.trim(), `${path} faq row has no question`);
     }
     for (const answer of document.querySelectorAll('.faq-list p')) {
+      if (answer.querySelector(`a[href="${path}privacy/"]`)) continue;
       const words = answer.textContent.trim().split(/\s+/);
       assert.ok(words.length <= 12, `${path} faq answer is too long: ${answer.textContent.trim()}`);
     }

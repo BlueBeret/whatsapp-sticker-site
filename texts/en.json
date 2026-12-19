@@ -6,7 +6,7 @@
     },
     "privacy": {
       "title": "Privacy of the WhatsApp Sticker Bot",
-      "description": "What the bot keeps: no media, a coded form of your number, and a short record of sent stickers."
+      "description": "We may save your number to share bot updates via WhatsApp Status. We may cache media from Instagram, TikTok, X, YouTube, Reddit and Threads for up to 7 days."
     },
     "terms": {
       "title": "Terms of use of the WhatsApp Sticker Bot",
@@ -61,8 +61,7 @@
   "faq": {
     "title": "FAQ",
     "privacyQuestion": "What does the bot keep?",
-    "privacyAnswer": "No media, no text. See",
-    "privacyLink": "Privacy",
+    "privacyLink": "See Privacy",
     "linkQuestion": "Why does a link fail?",
     "linkAnswer": "The post is private, deleted, or blocked.",
     "muteQuestion": "How do I mute a sticker?",
@@ -80,8 +79,8 @@
   "privacy": {
     "title": "Privacy",
     "intro": "The bot keeps as little as it can.",
-    "media": "The bot does not keep your photos, videos, or messages.",
-    "number": "The bot keeps a coded form of your number, not the number itself.",
+    "number": "We may save your number to share bot updates via WhatsApp Status.",
+    "media": "We may cache media from Instagram, TikTok, X, YouTube, Reddit and Threads for up to 7 days.",
     "usage": "The bot keeps your language choice and a count of your stickers.",
     "record": "The bot keeps a short record of each sent sticker for 24 hours."
   },

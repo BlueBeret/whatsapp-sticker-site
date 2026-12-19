@@ -6,7 +6,7 @@
     },
     "privacy": {
       "title": "Privasi Bot Stiker WhatsApp",
-      "description": "Apa yang bot simpan: tanpa media, nomor dalam bentuk kode, dan catatan singkat stiker yang dikirim."
+      "description": "Kami bisa menyimpan nomor kamu untuk berbagi kabar tentang bot lewat Status WhatsApp. Kami bisa menyimpan sementara media dari Instagram, TikTok, X, YouTube, Reddit, dan Threads hingga 7 hari."
     },
     "terms": {
       "title": "Ketentuan penggunaan Bot Stiker WhatsApp",
@@ -61,8 +61,7 @@
   "faq": {
     "title": "Pertanyaan umum",
     "privacyQuestion": "Apa yang bot simpan?",
-    "privacyAnswer": "Tanpa media, tanpa teks. Baca",
-    "privacyLink": "Privasi",
+    "privacyLink": "Baca Privasi",
     "linkQuestion": "Kenapa link gagal?",
     "linkAnswer": "Postingan privat, dihapus, atau diblokir.",
     "muteQuestion": "Bagaimana mematikan suara?",
@@ -80,8 +79,8 @@
   "privacy": {
     "title": "Privasi",
     "intro": "Bot menyimpan data sesedikit mungkin.",
-    "media": "Bot tidak menyimpan foto, video, atau pesan kamu.",
-    "number": "Bot menyimpan nomor kamu dalam bentuk kode, bukan nomor aslinya.",
+    "number": "Kami bisa menyimpan nomor kamu untuk berbagi kabar tentang bot lewat Status WhatsApp.",
+    "media": "Kami bisa menyimpan sementara media dari Instagram, TikTok, X, YouTube, Reddit, dan Threads hingga 7 hari.",
     "usage": "Bot menyimpan pilihan bahasa dan jumlah stiker kamu.",
     "record": "Bot menyimpan catatan singkat setiap stiker yang dikirim selama 24 jam."
   },
