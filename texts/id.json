@@ -1,0 +1,138 @@
+{
+  "page": {
+    "index": {
+      "title": "Bot Stiker WhatsApp dari Foto, Video, GIF dan Link",
+      "description": "Buat stiker WA lewat chat pribadi. Kirim foto, GIF, video atau link publik. Pelajari cara memotong video dan membuat stiker bersuara."
+    },
+    "privacy": {
+      "title": "Privasi Bot Stiker WhatsApp",
+      "description": "Apa yang bot simpan: tanpa media, nomor dalam bentuk kode, dan catatan singkat stiker yang dikirim."
+    },
+    "terms": {
+      "title": "Ketentuan penggunaan Bot Stiker WhatsApp",
+      "description": "Apa yang tidak boleh kamu kirim, cara admin memblokir pengguna, dan kontak penyalahgunaan."
+    },
+    "404": {
+      "title": "Halaman tidak ditemukan",
+      "description": "Halaman ini tidak ada. Buka halaman utama bahasa Inggris atau Indonesia."
+    }
+  },
+  "ui": {
+    "privacy": "Privasi",
+    "terms": "Ketentuan",
+    "langSwitch": "English",
+    "langShort": "EN",
+    "x": "X (Twitter)",
+    "xLabel": "WhatsApp Sticker Bot di X",
+    "offline": "Bot offline. Balasan bisa datang nanti.",
+    "unknown": "Status bot tidak tersedia.",
+    "guide": "Cara kerja",
+    "faq": "Pertanyaan umum",
+    "shareAlt": "Kirim #help"
+  },
+  "hero": {
+    "title": "Buat stiker",
+    "accent": "WhatsApp.",
+    "intro": "Kirim foto, video, GIF atau link. Bot membalas dengan stiker di chat yang sama.",
+    "cta": "Chat di WhatsApp"
+  },
+  "examples": {
+    "title": "Pilih contoh stiker",
+    "staticLabel": "Statis",
+    "staticAlt": "Tulisan kuning Hello!",
+    "animatedLabel": "Animasi",
+    "animatedAlt": "Tulisan Hello! bergerak naik turun",
+    "soundLabel": "Dengan suara",
+    "soundAlt": "Tulisan Play bergerak dengan nada singkat",
+    "soundNote": "Bot mungkin belum bisa membuat stiker bersuara saat ini.",
+    "error": "Contoh ini gagal dimuat. Coba stiker lain."
+  },
+  "limits": {
+    "title": "Batas",
+    "post": "50 stiker per postingan",
+    "user": "60 per 10 menit, 600 per 24 jam",
+    "size": "File 32 MB, link 40 MB"
+  },
+  "counter": {
+    "stickers": "stiker dibuat",
+    "by": "oleh",
+    "people": "orang"
+  },
+  "faq": {
+    "title": "Pertanyaan umum",
+    "privacyQuestion": "Apa yang bot simpan?",
+    "privacyAnswer": "Tanpa media, tanpa teks. Baca",
+    "privacyLink": "Privasi",
+    "linkQuestion": "Kenapa link gagal?",
+    "linkAnswer": "Postingan privat, dihapus, atau diblokir.",
+    "muteQuestion": "Bagaimana mematikan suara?",
+    "muteAnswer": "Balas video dengan #mute.",
+    "cutQuestion": "Bagaimana memotong video?",
+    "cutAnswer": "Tulis #cut 3 8 di keterangan video.",
+    "offlineQuestion": "Apa yang terjadi saat bot offline?",
+    "offlineAnswer": "Balasan bisa terlambat. Coba lagi jika bot tidak membalas."
+  },
+  "notFound": {
+    "text": "Halaman ini tidak ada.",
+    "homeEn": "Buka halaman utama bahasa Inggris",
+    "homeId": "Buka halaman utama bahasa Indonesia"
+  },
+  "privacy": {
+    "title": "Privasi",
+    "intro": "Bot menyimpan data sesedikit mungkin.",
+    "media": "Bot tidak menyimpan foto, video, atau pesan kamu.",
+    "number": "Bot menyimpan nomor kamu dalam bentuk kode, bukan nomor aslinya.",
+    "usage": "Bot menyimpan pilihan bahasa dan jumlah stiker kamu.",
+    "record": "Bot menyimpan catatan singkat setiap stiker yang dikirim selama 24 jam."
+  },
+  "terms": {
+    "title": "Ketentuan penggunaan",
+    "intro": "Bot membuat stiker dari media dan link yang kamu kirim.",
+    "mustNot": "Jangan kirim konten ilegal, konten seksual, konten yang menampilkan orang lain tanpa izin mereka, atau konten yang melanggar hak cipta.",
+    "spam": "Jangan pakai bot untuk mengirim spam atau menyerang layanan lain.",
+    "ban": "Admin bisa memblokir pengguna kapan saja. Blokir menghentikan semua balasan ke pengguna itu.",
+    "bestEffort": "Bot bekerja dengan upaya terbaik. Link bisa gagal saat postingan privat atau dihapus.",
+    "contactBefore": "Untuk penyalahgunaan atau permintaan penghapusan, tulis ke"
+  },
+  "steps": {
+    "open": "Buka chat",
+    "send": "Kirim media atau link",
+    "get": "Terima stikermu",
+    "heading": "Cara membuat stiker WhatsApp",
+    "start": "Buka chat pribadi dengan bot. Kirim #help untuk melihat petunjuk.",
+    "input": "Kirim foto, GIF, video, stiker atau link publik.",
+    "result": "Bot mengirim stiker ke chat yang sama."
+  },
+  "tutorial": {
+    "title": "Coba perintah contoh",
+    "open": "Buka video tutorial (MP4)",
+    "post": "Contoh postingan dari",
+    "copy": "Gunakan link publik milikmu dengan bot aktif.",
+    "tap": "Ketuk",
+    "send": "Nomor contoh tidak menerima pesan. Kirim #help ke bot kamu."
+  },
+  "guide": {
+    "title": "Apa saja yang bisa jadi stiker?",
+    "media": "Kirim foto untuk membuat stiker statis.",
+    "sites": "Tempel link publik dari TikTok, Instagram, YouTube, Threads, Reddit atau X di chat.",
+    "poll": "Jika satu postingan punya beberapa file, pilih file yang kamu mau di jajak pendapat.",
+    "commands": "Perintah bot WhatsApp",
+    "help": "Lihat petunjuk.",
+    "mute": "Balas video untuk menghapus suara.",
+    "cut": "Gunakan keterangan video ini untuk mengambil detik 3 sampai 8. Durasi maksimal 10 detik.",
+    "language": "Pilih bahasa Inggris atau Indonesia.",
+    "photo": "Foto",
+    "video": "Video dan GIF",
+    "videoText": "Kirim GIF atau video tanpa suara untuk membuat stiker bergerak. Untuk stiker bersuara, kirim video dengan audio.",
+    "links": "Link publik"
+  },
+  "printer": {
+    "pull": "Tarik!",
+    "print": "Cetak salinan stiker ini",
+    "drag": "Geser",
+    "place": "Tempel salinan di halaman",
+    "clear": "Hapus stiker",
+    "placed": "Kamu menambahkan stiker.",
+    "cleared": "Kamu menghapus semua stiker."
+  }
+}

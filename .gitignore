@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.build-out/
+.wrangler/
+.build-bot-number
+.env*
+.dev.vars*
+__pycache__/
+*.log

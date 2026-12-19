@@ -1,0 +1,138 @@
+{
+  "page": {
+    "index": {
+      "title": "WhatsApp Sticker Bot for Photos, Videos, GIFs and Links",
+      "description": "Make WhatsApp stickers in a private chat. Send a photo, GIF, video or public link. Learn how to trim a clip or make a sticker with sound."
+    },
+    "privacy": {
+      "title": "Privacy of the WhatsApp Sticker Bot",
+      "description": "What the bot keeps: no media, a coded form of your number, and a short record of sent stickers."
+    },
+    "terms": {
+      "title": "Terms of use of the WhatsApp Sticker Bot",
+      "description": "What you must not send, how the admin bans a user, and the abuse and removal contact."
+    },
+    "404": {
+      "title": "Page not found",
+      "description": "This page does not exist. Open the English or Indonesian home page."
+    }
+  },
+  "ui": {
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "langSwitch": "Bahasa Indonesia",
+    "langShort": "ID",
+    "x": "X (Twitter)",
+    "xLabel": "WhatsApp Sticker Bot on X",
+    "offline": "The bot is offline. Replies may arrive later.",
+    "unknown": "The bot status is unavailable.",
+    "guide": "How it works",
+    "faq": "FAQ",
+    "shareAlt": "Send #help"
+  },
+  "hero": {
+    "title": "Make WhatsApp",
+    "accent": "stickers.",
+    "intro": "Send a photo, video, GIF or link. Get a sticker back in the same chat.",
+    "cta": "Chat on WhatsApp"
+  },
+  "examples": {
+    "title": "Choose a sticker example",
+    "staticLabel": "Static",
+    "staticAlt": "Yellow text that says Hello!",
+    "animatedLabel": "Animated",
+    "animatedAlt": "The word Hello! moves up and down",
+    "soundLabel": "With sound",
+    "soundAlt": "The word Play moves with a short tone",
+    "soundNote": "The bot may not support sound right now.",
+    "error": "This example could not load. Try another sticker."
+  },
+  "limits": {
+    "title": "Limits",
+    "post": "50 stickers per post",
+    "user": "60 per 10 minutes, 600 per 24 hours",
+    "size": "32 MB file, 40 MB link"
+  },
+  "counter": {
+    "stickers": "stickers made",
+    "by": "by",
+    "people": "people"
+  },
+  "faq": {
+    "title": "FAQ",
+    "privacyQuestion": "What does the bot keep?",
+    "privacyAnswer": "No media, no text. See",
+    "privacyLink": "Privacy",
+    "linkQuestion": "Why does a link fail?",
+    "linkAnswer": "The post is private, deleted, or blocked.",
+    "muteQuestion": "How do I mute a sticker?",
+    "muteAnswer": "Reply to the video with #mute.",
+    "cutQuestion": "How do I cut a video?",
+    "cutAnswer": "Use #cut 3 8 as the video caption.",
+    "offlineQuestion": "What happens when the bot is offline?",
+    "offlineAnswer": "Replies can arrive later. Try again if you receive no reply."
+  },
+  "notFound": {
+    "text": "This page does not exist.",
+    "homeEn": "Open the English home page",
+    "homeId": "Open the Indonesian home page"
+  },
+  "privacy": {
+    "title": "Privacy",
+    "intro": "The bot keeps as little as it can.",
+    "media": "The bot does not keep your photos, videos, or messages.",
+    "number": "The bot keeps a coded form of your number, not the number itself.",
+    "usage": "The bot keeps your language choice and a count of your stickers.",
+    "record": "The bot keeps a short record of each sent sticker for 24 hours."
+  },
+  "terms": {
+    "title": "Terms of use",
+    "intro": "The bot makes stickers from the media and the links that you send.",
+    "mustNot": "Do not send illegal content, sexual content, content that shows other people without their consent, or content that infringes copyright.",
+    "spam": "Do not use the bot to send spam or to attack other services.",
+    "ban": "The admin can ban a user at any time. A ban stops all replies to that user.",
+    "bestEffort": "The bot is best effort. A link can fail when the post is private or deleted.",
+    "contactBefore": "For abuse or a removal request, write to"
+  },
+  "steps": {
+    "open": "Open the chat",
+    "send": "Send your media/link",
+    "get": "Get your sticker",
+    "heading": "How to make WhatsApp stickers",
+    "start": "Open a private chat with the bot. Send #help for instructions.",
+    "input": "Send a photo, GIF, video, sticker or public link.",
+    "result": "The bot sends the sticker back to your chat."
+  },
+  "tutorial": {
+    "title": "Try the sample command",
+    "open": "Open the video tutorial (MP4)",
+    "post": "Sample post by",
+    "copy": "Use your own public link with a live bot.",
+    "tap": "Tap",
+    "send": "The sample number cannot receive messages. Send #help to your own bot."
+  },
+  "guide": {
+    "title": "What can I turn into a sticker?",
+    "media": "Send a photo to get a static sticker.",
+    "sites": "Paste a public link from TikTok, Instagram, YouTube, Threads, Reddit or X into the chat.",
+    "poll": "If a post has several files, select the items you want in the poll.",
+    "commands": "WhatsApp bot commands",
+    "help": "Show the instructions.",
+    "mute": "Reply to a video to remove the sound.",
+    "cut": "Use this video caption to keep seconds 3 to 8. The clip can last up to 10 seconds.",
+    "language": "Choose English or Indonesian.",
+    "photo": "Photos",
+    "video": "Videos and GIFs",
+    "videoText": "Send a GIF or a silent video for an animated sticker. For a sticker with sound, send a video with audio.",
+    "links": "Public links"
+  },
+  "printer": {
+    "pull": "Pull me!",
+    "print": "Print a copy of this sticker",
+    "drag": "Drag me",
+    "place": "Place a copy on the page",
+    "clear": "Clear stickers",
+    "placed": "You added a sticker.",
+    "cleared": "You removed the stickers."
+  }
+}

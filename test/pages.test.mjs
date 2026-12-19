@@ -1,0 +1,475 @@
+import { after, before, test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { JSDOM } from 'jsdom';
+import { build } from '../build/build.mjs';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const WEB = join(HERE, '..');
+const TEST_BOT = '000000000001';
+const SITE = 'https://site.example.org';
+const PAGES = {
+  '/': { name: 'index', lang: 'en' },
+  '/id/': { name: 'index', lang: 'id' },
+  '/privacy/': { name: 'privacy', lang: 'en' },
+  '/id/privacy/': { name: 'privacy', lang: 'id' },
+  '/terms/': { name: 'terms', lang: 'en' },
+  '/id/terms/': { name: 'terms', lang: 'id' },
+  '/404.html': { name: '404', lang: 'en' },
+};
+const INDEX = ['/', '/id/'];
+
+let root;
+let out;
+let report;
+const documents = new Map();
+
+before(async () => {
+  root = mkdtempSync(join(tmpdir(), 'stickerweb-pages-'));
+  out = join(root, 'out');
+  report = await build({
+    srcDir: join(WEB, 'src'),
+    textsDir: join(WEB, 'texts'),
+    mediaDir: join(WEB, 'media'),
+    botNumber: TEST_BOT,
+    outDir: out,
+  });
+});
+
+after(() => {
+  rmSync(root, { recursive: true, force: true });
+});
+
+function page(path) {
+  const relative = path.endsWith('/') ? `${path}index.html` : path;
+  return readFileSync(join(out, ...relative.split('/').filter(Boolean)), 'utf8');
+}
+
+function dom(path) {
+  if (!documents.has(path)) documents.set(path, new JSDOM(page(path)).window.document);
+  return documents.get(path);
+}
+
+function readTexts(lang) {
+  return JSON.parse(readFileSync(join(WEB, 'texts', `${lang}.json`), 'utf8'));
+}
+
+function checkAlternates(links, path) {
+  const english = path.replace(/^\/id\//, '/');
+  const expected = { en: SITE + english, id: SITE + '/id' + english, 'x-default': SITE + english };
+  assert.equal(links.length, 3, path);
+  const actual = [...links].map((link) => [link.getAttribute('hreflang'), link.getAttribute('href')]);
+  assert.deepEqual(Object.fromEntries(actual), expected, path);
+}
+
+function jsonLd(html) {
+  const scripts = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(scripts.length, 1, 'one JSON-LD block on each page');
+  return JSON.parse(scripts[0][1])['@graph'];
+}
+
+test('unique title and description', () => {
+  const titles = new Set();
+  const descriptions = new Set();
+  for (const path of Object.keys(PAGES)) {
+    const document = dom(path);
+    const title = document.title;
+    const description = document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '';
+    assert.ok(title.length > 0, `${path} has no title`);
+    if (path === '/') assert.match(title, /WhatsApp Sticker Bot/);
+    if (path === '/id/') assert.match(title, /Bot Stiker WhatsApp/);
+    assert.ok(description.length > 0, `${path} has no description`);
+    assert.ok(!titles.has(title), `duplicate title: ${title}`);
+    assert.ok(!descriptions.has(description), `duplicate description on ${path}`);
+    titles.add(title);
+    descriptions.add(description);
+  }
+});
+
+test('html lang', () => {
+  for (const [path, { lang }] of Object.entries(PAGES)) {
+    assert.match(page(path), new RegExp(`<html lang="${lang}"`), path);
+  }
+  const h1 = {
+    '/': 'Make WhatsApp stickers.',
+    '/id/': 'Buat stiker WhatsApp.',
+  };
+  for (const [path, text] of Object.entries(h1)) {
+    assert.equal(dom(path).querySelector('h1').textContent.trim(), text);
+  }
+});
+
+test('canonical and hreflang with x-default', () => {
+  for (const [path, { lang }] of Object.entries(PAGES)) {
+    const { head } = dom(path);
+    const canonical = head.querySelectorAll('link[rel="canonical"]');
+    assert.equal(canonical.length, 1, path);
+    assert.equal(canonical[0].href, SITE + path, path);
+    const links = head.querySelectorAll('link[rel="alternate"][hreflang]');
+    const locale = head.querySelector('meta[property="og:locale"]');
+    const alternate = head.querySelector('meta[property="og:locale:alternate"]');
+    assert.equal(locale?.content, lang === 'en' ? 'en_US' : 'id_ID', path);
+    if (path === '/404.html') {
+      assert.equal(links.length, 0, path);
+      assert.equal(alternate, null, path);
+    } else {
+      checkAlternates(links, path);
+      assert.equal(alternate?.content, lang === 'en' ? 'id_ID' : 'en_US', path);
+    }
+  }
+});
+
+test('only the error page asks search engines to omit it', () => {
+  for (const path of Object.keys(PAGES)) {
+    const robots = dom(path).head.querySelectorAll('meta[name="robots"]');
+    assert.deepEqual([...robots].map((tag) => tag.content), path === '/404.html' ? ['noindex'] : [], path);
+  }
+});
+
+test('each page links to the site icon', () => {
+  for (const path of Object.keys(PAGES)) {
+    const icon = dom(path).head.querySelector('link[rel="icon"][type="image/svg+xml"][sizes="any"]');
+    assert.equal(icon?.getAttribute('href'), '/assets/icon.svg', path);
+  }
+  assert.ok(report.files.includes('/assets/icon.svg'));
+});
+
+test('json ld has only WebSite and Organization', () => {
+  for (const path of Object.keys(PAGES)) {
+    const types = jsonLd(page(path)).map((item) => item['@type']).sort();
+    assert.deepEqual(types, ['Organization', 'WebSite'], path);
+  }
+});
+
+test('both WhatsApp links open the bot chat with #help', () => {
+  for (const path of INDEX) {
+    const links = dom(path).querySelectorAll('a[href^="https://wa.me/"]');
+    assert.equal(links.length, 2, path);
+    for (const link of links) {
+      const url = new URL(link.href);
+      assert.equal(url.pathname, `/${TEST_BOT}`, path);
+      assert.equal(url.searchParams.get('text'), '#help', path);
+      assert.equal(url.hash, '', path);
+    }
+  }
+});
+
+test('privacy lists the short points', () => {
+  const en = page('/privacy/');
+  for (const point of [/does not keep your photos, videos, or messages/, /coded form of your number/, /24 hours/]) {
+    assert.match(en, point);
+  }
+  assert.doesNotMatch(en, /400 days/);
+  const id = page('/id/privacy/');
+  for (const point of [/tidak menyimpan foto, video, atau pesan/, /bentuk kode/, /24 jam/]) {
+    assert.match(id, point);
+  }
+  assert.doesNotMatch(id, /400 hari/);
+  for (const path of ['/privacy/', '/id/privacy/']) {
+    assert.ok(!/HMAC|30 MB|fxtwitter|VPN/.test(page(path)), `${path} still holds technical detail`);
+  }
+});
+
+test('terms name abuse@example.org', () => {
+  for (const path of ['/terms/', '/id/terms/']) {
+    assert.match(page(path), /abuse@example\.org/, path);
+  }
+  assert.match(page('/terms/'), /\bban\b/);
+  assert.match(page('/id/terms/'), /blokir/);
+});
+
+test('sitemap lists six pages with alternates', () => {
+  assert.ok(report.files.includes('/robots.txt'));
+  assert.ok(report.files.includes('/sitemap.xml'));
+  const robots = readFileSync(join(out, 'robots.txt'), 'utf8');
+  assert.match(robots, /^User-agent: \*$/m);
+  assert.match(robots, /^Allow: \/$/m);
+  assert.match(robots, /^Sitemap: https:\/\/site\.example\.org\/sitemap\.xml$/m);
+  const sitemap = readFileSync(join(out, 'sitemap.xml'), 'utf8');
+  assert.match(sitemap, /^<\?xml version="1.0" encoding="UTF-8"\?>/);
+  const xml = new JSDOM(sitemap, { contentType: 'application/xml' }).window.document;
+  const urls = [...xml.querySelectorAll('url')];
+  const pages = Object.keys(PAGES).filter((path) => path !== '/404.html');
+  assert.equal(urls.length, pages.length);
+  for (const path of pages) {
+    const entry = urls.find((url) => url.querySelector('loc')?.textContent === SITE + path);
+    assert.ok(entry, `missing ${path}`);
+    checkAlternates(entry.getElementsByTagNameNS('http://www.w3.org/1999/xhtml', 'link'), path);
+  }
+});
+
+test('the printer initially shows only the photo and links to both motion examples', () => {
+  for (const path of INDEX) {
+    const document = dom(path);
+    const photo = document.querySelector('.preview img');
+    assert.match(photo.src, /^\/media\/example-static\.[0-9a-f]{8}\.webp$/);
+    assert.match(photo.alt, /Hello!/);
+    assert.equal(document.querySelector('.sheet video'), null);
+    const links = document.querySelectorAll('.media-links a');
+    assert.equal(links.length, 2);
+    assert.match(links[0].href, /example-animated\.[0-9a-f]{8}\.webp$/);
+    assert.match(links[1].href, /example-sound\.[0-9a-f]{8}\.mp4$/);
+    assert.equal(links[1].dataset.cover, '/assets/example-sound-poster.jpg');
+    assert.match(links[0].dataset.alt, /Hello!/);
+    assert.match(links[1].dataset.alt, /Play/);
+    assert.equal(document.querySelectorAll('.sheet [src]').length, 1);
+    assert.equal(document.querySelectorAll('template, .sheet [poster]').length, 0);
+    assert.equal(document.querySelector('.choices').hidden, true);
+    assert.ok(document.querySelector('#sound-note').textContent.trim());
+  }
+});
+
+test('each home page offers one local tutorial after the steps and waits for playback', () => {
+  for (const path of INDEX) {
+    const document = dom(path);
+    assert.equal(document.querySelectorAll('#tutorial').length, 1, path);
+    assert.equal(document.querySelectorAll('video').length, 1, path);
+    const video = document.querySelector('#steps + section#tutorial video');
+    assert.ok(video, `${path} has no tutorial video after the steps`);
+    assert.equal(video.getAttribute('aria-labelledby'), 'tutorial-title');
+    assert.ok(document.querySelector('#tutorial #tutorial-title')?.textContent.trim());
+    assert.ok(video.controls);
+    assert.ok(video.hasAttribute('playsinline'));
+    assert.equal(video.autoplay, false);
+    assert.equal(video.preload, 'none');
+    assert.equal(document.querySelector('link[rel="preload"][as="video"]'), null);
+    assert.equal(video.width, 960);
+    assert.equal(video.height, 720);
+    assert.match(video.poster, /^\/media\/tutorial\.[0-9a-f]{8}\.jpg$/);
+    assert.ok(report.files.includes(video.poster));
+    assert.equal(video.hasAttribute('src'), false);
+    const sources = video.querySelectorAll('source');
+    assert.equal(sources.length, 1);
+    assert.equal(sources[0].type, 'video/mp4');
+    assert.match(sources[0].src, new RegExp(`^/media/tutorial-${PAGES[path].lang}\\.[0-9a-f]{8}\\.mp4$`));
+    assert.ok(report.files.includes(sources[0].src));
+  }
+});
+
+test('the HTML instructions show #help, the complete X link and the author without playback', () => {
+  const post = 'https://example.org/post';
+  for (const path of INDEX) {
+    const tutorial = dom(path).querySelector('#tutorial');
+    assert.ok(tutorial && !tutorial.hidden, path);
+    const guide = tutorial.cloneNode(true);
+    guide.querySelectorAll('video, [hidden], script').forEach((element) => element.remove());
+    assert.match(guide.textContent, /#help\b/, path);
+    assert.ok(guide.querySelector(`a[href="${post}"]`), path);
+    assert.ok(guide.textContent.includes(post), path);
+    assert.ok(guide.textContent.includes('@example'), path);
+  }
+});
+
+test('printer buttons include the visible text in their accessible names', () => {
+  for (const path of INDEX) {
+    for (const selector of ['.lever', '.tear']) {
+      const button = dom(path).querySelector(selector);
+      assert.ok(button.getAttribute('aria-label').includes(button.textContent.trim()));
+    }
+  }
+});
+
+test('the guide explains polls, video captions and commands in both languages', () => {
+  for (const path of INDEX) {
+    const document = dom(path);
+    const instructions = document.querySelector('.steps');
+    assert.equal(instructions.querySelectorAll('li').length, 3);
+    assert.match(instructions.textContent, path === '/' ? /Send your media\/link/ : /Kirim media atau link/);
+    assert.deepEqual([...document.querySelectorAll('.steps code, .faq-list code')].map((el) => el.textContent),
+      ['#help', '#mute', '#cut 3 8']);
+    assert.match(document.querySelector('.guide').textContent, path === '/' ? /poll/ : /jajak pendapat/);
+    for (const command of ['#help', '#lang en', '#lang id', '#mute', '#cut 3 8']) {
+      assert.ok(document.querySelector('.commands').textContent.includes(command));
+    }
+    assert.match(document.querySelector('.faq-list').textContent, path === '/' ? /caption/ : /keterangan/);
+    assert.ok(document.getElementById('offline').dataset.unknown);
+  }
+});
+
+test('pages work without script', () => {
+  for (const path of Object.keys(PAGES)) {
+    const document = dom(path);
+    const prefix = PAGES[path].lang === 'id' ? '/id' : '';
+    assert.ok(document.querySelector('h1')?.textContent.trim(), `${path} has no h1`);
+    assert.equal(document.getElementById('offline')?.hidden, true, `${path} shows the banner without script`);
+    assert.ok(document.querySelector(`a[href="${prefix}/privacy/"]`), `${path} has no privacy link`);
+    assert.ok(document.querySelector(`a[href="${prefix}/terms/"]`), `${path} has no terms link`);
+  }
+  for (const path of INDEX) {
+    const document = dom(path);
+    const cta = document.querySelector(`a[href^="https://wa.me/${TEST_BOT}"]`);
+    assert.ok(cta, `${path} has no button`);
+    assert.ok(cta.classList.contains('btn-primary'), `${path} button has no primary style`);
+    assert.ok(document.getElementById('count'), `${path} has no counter`);
+    assert.ok(document.getElementById('users'), `${path} has no user count`);
+    assert.ok(document.querySelector('.counter-users'), `${path} has no user part`);
+  }
+});
+
+test('the counter line reads in each language', () => {
+  const line = (path) => dom(path).querySelector('.counter').textContent.replace(/\s+/g, ' ').trim();
+  assert.equal(line('/'), 'stickers made by people');
+  assert.equal(line('/id/'), 'stiker dibuat oleh orang');
+});
+
+const X_URL = 'https://example.org/profile';
+
+test('the language pill is short on phones and keeps the full name for screen readers', () => {
+  for (const [path, short, full] of [['/', 'ID', 'Bahasa Indonesia'], ['/id/', 'EN', 'English']]) {
+    const pill = dom(path).querySelector('header .lang-switch');
+    assert.equal(pill.getAttribute('aria-label'), `${short} ${full}`, path);
+    assert.equal(pill.textContent.replace(/\s+/g, ' ').trim(), `${short} ${full}`, path);
+    assert.equal(pill.querySelector('.lang-short').textContent.trim(), short, path);
+    assert.equal(pill.querySelector('.lang-full').textContent.trim(), full, path);
+  }
+});
+
+test('each page names the bot, not Example, in the header, the footer and og:site_name', () => {
+  for (const path of Object.keys(PAGES)) {
+    const document = dom(path);
+    assert.equal(document.querySelector('header .wordmark').textContent.trim(), 'WhatsApp Sticker Bot', path);
+    assert.equal(document.querySelector('footer a').textContent.trim(), 'WhatsApp Sticker Bot', path);
+    assert.equal(document.querySelector('meta[property="og:site_name"]').getAttribute('content'), 'WhatsApp Sticker Bot', path);
+  }
+});
+
+test('each page links to the X account in the header and the footer', () => {
+  for (const path of Object.keys(PAGES)) {
+    const document = dom(path);
+    const icon = document.querySelector(`header a[href="${X_URL}"]`);
+    assert.ok(icon, `${path} has no X link in the header`);
+    assert.ok(icon.getAttribute('aria-label'), `${path} X icon has no label`);
+    assert.ok(icon.querySelector('svg[aria-hidden="true"]'), `${path} X icon has no hidden svg`);
+    const text = document.querySelector(`footer a[href="${X_URL}"]`);
+    assert.ok(text, `${path} has no X link in the footer`);
+    assert.equal(text.textContent.trim(), 'X (Twitter)');
+  }
+  assert.equal(dom('/').querySelector(`header a[href="${X_URL}"]`).getAttribute('aria-label'), 'WhatsApp Sticker Bot on X');
+  assert.equal(dom('/id/').querySelector(`header a[href="${X_URL}"]`).getAttribute('aria-label'), 'WhatsApp Sticker Bot di X');
+});
+
+test('json ld ties the X account to the bot website', () => {
+  const graph = jsonLd(page('/'));
+  assert.deepEqual(graph.find((item) => item['@type'] === 'WebSite').sameAs, [X_URL]);
+  assert.equal(graph.find((item) => item['@type'] === 'Organization').sameAs, undefined);
+});
+
+test('404 is one bilingual page without alternate links', () => {
+  const html = page('/404.html');
+  const document = dom('/404.html');
+  assert.match(html, /<html lang="en">/);
+  const sections = [...document.querySelectorAll('section[lang]')];
+  assert.deepEqual(
+    sections.map((section) => section.getAttribute('lang')),
+    ['en', 'id'],
+  );
+  const [en, id] = sections;
+  assert.equal(en.querySelector('h1').textContent.trim(), 'Page not found');
+  assert.equal(id.querySelector('h1').textContent.trim(), 'Halaman tidak ditemukan');
+  assert.match(en.textContent, /This page does not exist\./);
+  assert.match(id.textContent, /Halaman ini tidak ada\./);
+  for (const section of sections) {
+    assert.ok(section.querySelector('a[href="/"]'));
+    assert.ok(section.querySelector('a[href="/id/"]'));
+  }
+  assert.ok(!html.includes('hreflang='));
+  assert.ok(!html.includes('og:locale:alternate'));
+});
+
+test('limits appear together with the 50 sticker post cap', () => {
+  assert.match(page('/'), /50 stickers per post/);
+  assert.match(page('/id/'), /50 stiker per postingan/);
+  for (const path of INDEX) {
+    const chips = [...dom(path).querySelectorAll('.limits li')];
+    assert.ok(chips.length >= 3, `${path} does not show the limits`);
+    for (const chip of chips) {
+      assert.ok(!chip.textContent.trim().endsWith('.'), `${path} limit chip is a sentence`);
+    }
+  }
+});
+
+test('landing page has a short hero, three selectable examples and five faq rows', () => {
+  for (const path of INDEX) {
+    const document = dom(path);
+    assert.equal(document.querySelectorAll('h1').length, 1, `${path} has more than one h1`);
+    assert.equal(document.querySelectorAll('.btn-primary').length, 1, `${path} has more than one button`);
+    const lead = document.querySelector('.hero-lead');
+    assert.ok(lead, `${path} has no hero lead`);
+    assert.ok(lead.textContent.trim().split(/\s+/).length <= 16, `${path} hero lead is too long`);
+    assert.equal(document.querySelectorAll('.choices button').length, 3);
+    assert.ok(document.querySelector('.choices').getAttribute('aria-label'));
+    assert.equal(document.querySelectorAll('.faq-list > details').length, 5, `${path} does not show five faq rows`);
+    for (const row of document.querySelectorAll('.faq-list > details')) {
+      assert.ok(row.querySelector('summary')?.textContent.trim(), `${path} faq row has no question`);
+    }
+    for (const answer of document.querySelectorAll('.faq-list p')) {
+      const words = answer.textContent.trim().split(/\s+/);
+      assert.ok(words.length <= 12, `${path} faq answer is too long: ${answer.textContent.trim()}`);
+    }
+  }
+});
+
+test('each page shares the correct title, description, image and alternative text', () => {
+  const texts = { en: readTexts('en'), id: readTexts('id') };
+  assert.notEqual(texts.en.ui.shareAlt, texts.id.ui.shareAlt);
+  for (const [path, { lang, name }] of Object.entries(PAGES)) {
+    const { head } = dom(path);
+    const image = report.files.find((file) => new RegExp(`^/media/share-${lang}\\.[0-9a-f]{8}\\.jpg$`).test(file));
+    assert.ok(image, path);
+    const { title, description } = texts[lang].page[name];
+    const expected = {
+      title,
+      description,
+      image: SITE + image,
+      'image:alt': texts[lang].ui.shareAlt,
+    };
+    for (const [key, value] of Object.entries(expected)) {
+      assert.equal(head.querySelector(`meta[property="og:${key}"]`)?.content, value, `${path} og:${key}`);
+      assert.equal(head.querySelector(`meta[name="twitter:${key}"]`)?.content, value, `${path} twitter:${key}`);
+    }
+    assert.equal(head.querySelector('meta[property="og:url"]')?.content, SITE + path, path);
+    assert.equal(head.querySelector('meta[property="og:image:type"]')?.content, 'image/jpeg', path);
+    assert.equal(head.querySelector('meta[property="og:image:width"]')?.content, '1200', path);
+    assert.equal(head.querySelector('meta[property="og:image:height"]')?.content, '630', path);
+    assert.equal(head.querySelector('meta[name="twitter:card"]')?.content, 'summary_large_image', path);
+  }
+});
+
+test('each page uses the current stylesheet and status script', () => {
+  const versioned = (name) => {
+    const bytes = readFileSync(join(out, 'assets', name));
+    return `/assets/${name}?v=${createHash('sha256').update(bytes).digest('hex').slice(0, 12)}`;
+  };
+  for (const path of Object.keys(PAGES)) {
+    const document = dom(path);
+    const styles = document.querySelectorAll('link[rel="stylesheet"]');
+    const scripts = document.querySelectorAll('script:not([type="application/ld+json"])');
+    assert.deepEqual([...styles].map((item) => item.getAttribute('href')), [versioned('site.css')], path);
+    assert.deepEqual([...scripts].map((item) => item.getAttribute('src')), [versioned('status.js')], path);
+  }
+});
+
+test('english and indonesian texts have the same keys', () => {
+  const flatten = (value, prefix = '') =>
+    Object.entries(value).flatMap(([key, item]) =>
+      typeof item === 'string' ? [`${prefix}${key}`] : flatten(item, `${prefix}${key}.`),
+    );
+  const en = flatten(readTexts('en')).sort();
+  const id = flatten(readTexts('id')).sort();
+  assert.deepEqual(id, en);
+  for (const branch of [readTexts('en'), readTexts('id')]) {
+    const walk = (value) => {
+      if (typeof value === 'string') {
+        assert.ok(!/[<>&]/.test(value), `text holds raw markup: ${value}`);
+        assert.ok(value.trim().length > 0, 'text is empty');
+        return;
+      }
+      Object.values(value).forEach(walk);
+    };
+    walk(branch);
+  }
+});
