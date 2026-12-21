@@ -119,7 +119,7 @@
     "help": "Get the quick guide and a link to the tutorial video.",
     "mute": "Reply to a video to remove sound. You can also put this command before a link or at the start of a video caption.",
     "cut": "Keep seconds 3 to 8. Put the command before a link or at the start of a video caption. The limit is 10 seconds.",
-    "language": "Choose English or Indonesian.",
+    "language": "Get replies in English.",
     "photo": "Photos",
     "video": "Videos and GIFs",
     "videoText": "Send a GIF or a silent video for an animated sticker. For a sticker with sound, send a video with audio.",

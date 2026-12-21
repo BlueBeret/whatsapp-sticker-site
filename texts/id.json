@@ -119,7 +119,7 @@
     "help": "Lihat panduan singkat dan link ke video tutorial.",
     "mute": "Balas video untuk menghapus suara. Kamu juga bisa menulis perintah ini sebelum link atau di awal keterangan video.",
     "cut": "Ambil detik ke-3 sampai ke-8. Tulis perintah sebelum link atau di awal keterangan video. Maksimal 10 detik.",
-    "language": "Pilih bahasa Inggris atau Indonesia.",
+    "language": "Aku akan balas pakai bahasa Indonesia.",
     "photo": "Foto",
     "video": "Video dan GIF",
     "videoText": "Kirim GIF atau video tanpa suara untuk membuat stiker bergerak. Untuk stiker bersuara, kirim video dengan audio.",
