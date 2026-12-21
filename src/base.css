@@ -476,6 +476,17 @@
   .commands > div { display: flex; gap: 1rem; padding-block: .9rem; border-bottom: 1px solid #11173538; }
   .commands > div:first-child { padding-top: 0; }
   .commands dt { flex: 0 0 6em; }
+  .commands dd { min-width: 0; }
+  .commands dd code {
+    display: block;
+    width: fit-content;
+    margin-top: .5em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    user-select: all;
+    background: var(--mint);
+  }
+  .contact-commands p { margin-block: .25em 1em; }
   .commands code + code { margin-top: .32em; }
   code {
     display: inline-block;
@@ -566,6 +577,8 @@
     .lang-switch { padding-inline: 1rem; }
     .lang-full { display: inline; }
     .hero, .guide { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4%; }
+    .guide { row-gap: 1.75rem; grid-template-rows: auto 1fr; }
+    #commands { grid-area: 1 / 2 / 3 / 3; }
     .hero { text-align: left; gap: 2%; padding-bottom: 1.2rem; }
     .hero-copy { padding-bottom: 2.5rem; }
     .hero h1 { font-size: min(8.6vw, 7.1rem); }

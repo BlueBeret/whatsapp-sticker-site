@@ -188,15 +188,28 @@
       <p>{{text:guide.videoText}}</p>
       <h3>{{text:guide.links}}</h3>
       <p>{{text:guide.sites}}</p>
+      <p>{{text:guide.moreSites}}</p>
       <p>{{text:guide.poll}}</p>
     </section>
     <section id="commands">
       <h2>{{text:guide.commands}}</h2>
       <dl class="commands">
-        <div><dt><code>#help</code></dt><dd>{{text:guide.help}}</dd></div>
-        <div><dt><code>#mute</code></dt><dd>{{text:guide.mute}}</dd></div>
+        <div><dt><code>#s</code> <code>#stiker</code></dt><dd>{{text:guide.sticker}}</dd></div>
+        <div><dt><code>#mute</code> <code>#bisu</code></dt><dd>{{text:guide.mute}}</dd></div>
         <div><dt><code>#cut 3 8</code></dt><dd>{{text:guide.cut}}</dd></div>
-        <div><dt><code>#lang en</code> <code>#lang id</code></dt><dd>{{text:guide.language}}</dd></div>
+        <div><dt><code>#brat</code></dt><dd>{{text:guide.brat}} <code>{{text:guide.bratExample}}</code></dd></div>
+        <div><dt><code>#lang en</code></dt><dd lang="en">{{text@en:guide.language}}</dd></div>
+        <div><dt><code>#lang id</code></dt><dd lang="id">{{text@id:guide.language}}</dd></div>
+        <div><dt><code>#help</code></dt><dd>{{text:guide.help}}</dd></div>
+        <div><dt><code>#menu</code></dt><dd>{{text:guide.menu}}</dd></div>
+      </dl>
+    </section>
+    <section class="contact-commands">
+      <h3>{{text:guide.admin}}</h3>
+      <p>{{text:guide.condition}}</p>
+      <dl class="commands">
+        <div><dt><code>#report</code></dt><dd>{{text:guide.report}} <code>{{text:guide.reportExample}}</code></dd></div>
+        <div><dt><code>#feedback</code></dt><dd>{{text:guide.feedback}} <code>{{text:guide.feedbackExample}}</code></dd></div>
       </dl>
     </section>
   </div>
