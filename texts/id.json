@@ -127,7 +127,7 @@
     "moreSites": "Bot juga menerima postingan dan Reels Facebook, Pin Pinterest, serta GIF dan stiker dari Tenor dan GIPHY.",
     "sticker": "Balas foto, video, GIF, stiker, atau link untuk membuat stiker.",
     "menu": "Lihat semua perintah dalam satu pesan.",
-    "brat": "Buat stiker teks. Untuk memilih latar, tambahkan link, tulis perintah di keterangan, atau balas media.",
+    "brat": "Buat stiker teks. Tulis #brat di awal keterangan foto atau video untuk menjadikannya latar. Kamu juga bisa menambahkan link atau membalas media.",
     "bratExample": "#brat aku capek",
     "admin": "Kirim pesan ke admin",
     "condition": "Jika fitur ini aktif, kamu bisa mengirim pesan ke admin.",

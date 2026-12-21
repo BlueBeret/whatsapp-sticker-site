@@ -303,6 +303,7 @@ test('the guide explains polls, video captions and commands in both languages', 
       ? ['#brat I need coffee', '#report The link does not work', '#feedback Please add sticker borders']
       : ['#brat aku capek', '#report link ini gabisa min https://contoh.com', '#feedback min tambahin fitur dari link Instagram.']);
     assert.match(rows[2].textContent, english ? /10 seconds/ : /10 detik/);
+    assert.match(rows[3].textContent, english ? /Start the caption with #brat/ : /Tulis #brat di awal keterangan/);
     assert.match(rows[5].textContent, english ? /link to the tutorial video/ : /link ke video tutorial/);
     assert.match(document.querySelector('.contact-commands').textContent, english ? /If enabled/ : /Jika fitur ini aktif/);
     const sources = document.querySelector('.sources').textContent;
