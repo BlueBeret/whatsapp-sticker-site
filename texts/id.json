@@ -129,6 +129,8 @@
     "menu": "Lihat semua perintah dalam satu pesan.",
     "brat": "Buat stiker teks. Tulis #brat di awal keterangan foto atau video untuk menjadikannya latar. Kamu juga bisa menambahkan link atau membalas media.",
     "bratExample": "#brat aku capek",
+    "bratvid": "Buat stiker teks bergerak. Teks muncul kata demi kata. Kalau cuma satu kata, hurufnya muncul satu per satu.",
+    "bratvidExample": "#bratvid aku capek",
     "admin": "Kirim pesan ke admin",
     "condition": "Jika fitur ini aktif, kamu bisa mengirim pesan ke admin.",
     "report": "Laporkan masalah.",
