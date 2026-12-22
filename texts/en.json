@@ -129,6 +129,8 @@
     "menu": "See all commands in one message.",
     "brat": "Make a text sticker. Start the caption with #brat to use a photo or video as the background. You can also add a link or reply to media.",
     "bratExample": "#brat I need coffee",
+    "bratvid": "Make an animated sticker. The text appears one word at a time. A single word appears one letter at a time.",
+    "bratvidExample": "#bratvid I need coffee",
     "admin": "Message the admin",
     "condition": "If enabled, you can message the admin.",
     "report": "Report a problem.",
