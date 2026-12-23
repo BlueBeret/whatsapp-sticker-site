@@ -506,3 +506,12 @@ test('english and indonesian texts have the same keys', () => {
     walk(branch);
   }
 });
+
+test('each footer credits KLIPY in the page language without a referrer', () => {
+  for (const [path, { lang }] of Object.entries(PAGES)) {
+    const links = dom(path).querySelectorAll('footer a[href="https://klipy.com/"]');
+    assert.equal(links.length, 1, path);
+    assert.equal(links[0].textContent.trim(), lang === 'id' ? 'Didukung oleh KLIPY' : 'Powered by KLIPY', path);
+    assert.ok(links[0].relList.contains('noreferrer'), path);
+  }
+});
