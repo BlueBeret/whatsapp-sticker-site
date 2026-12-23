@@ -83,7 +83,8 @@
     "number": "We may save your number to share bot updates via WhatsApp Status.",
     "media": "We may cache media from Instagram, TikTok, X, YouTube, Reddit and Threads for up to 7 days.",
     "usage": "The bot keeps your language choice and a count of your stickers.",
-    "record": "The bot keeps a short record of each sent sticker for 24 hours."
+    "record": "The bot keeps a short record of each sent sticker for 24 hours.",
+    "channel": "After a sticker, the bot checks the follower list of its WhatsApp channel. If you do not follow, it sends you the channel link, at most once every 3 days. It keeps the time of this check for about one week and does not keep the list."
   },
   "terms": {
     "title": "Terms of use",
