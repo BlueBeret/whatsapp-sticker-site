@@ -131,6 +131,8 @@
     "sticker": "Balas foto, video, GIF, stiker, atau link untuk membuat stiker.",
     "menu": "Lihat semua perintah dalam satu pesan.",
     "nobg": "Hapus latar foto. Tulis #nobg sebelum link gambar atau di awal keterangan foto. Kamu juga bisa membalas foto.",
+    "meme": "Tambah teks meme di atas dan bawah. Tulis #meme di awal keterangan foto atau video, atau balas foto, GIF, video, stiker, atau link.",
+    "memeExample": "#meme teks atas | teks bawah",
     "brat": "Buat stiker teks. Tulis #brat di awal keterangan foto atau video untuk menjadikannya latar. Kamu juga bisa menambahkan link atau membalas media.",
     "bratExample": "#brat aku capek",
     "bratvid": "Buat stiker teks bergerak. Teks muncul kata demi kata. Kalau cuma satu kata, hurufnya muncul satu per satu.",
