@@ -95,6 +95,10 @@
     font: 400 clamp(1rem, 2vw, 1.6rem)/1 var(--display);
     letter-spacing: -.02em;
     min-height: 44px;
+    /* a narrow phone breaks the name into two lines, not the header into two rows */
+    flex: 1;
+    max-width: max-content;
+    text-wrap: balance;
   }
 
   .wordmark img {
@@ -675,7 +679,7 @@
 }
 
 .bar, .site-actions { flex-wrap: wrap; }
-.tutorial-link { color: var(--yellow); font: 400 1.35rem/1 var(--display); }
+.tutorial-link { color: var(--yellow); font: 400 clamp(1.125rem, 5.6vw, 1.35rem)/1 var(--display); }
 .all-lessons { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-weight: 700; text-decoration: underline; }
 .lessons .bar { gap: 7px; padding: 3px 3.5%; }
 .lessons .wordmark { gap: 5px; font-size: clamp(.875rem, 4.45vw, 1.125rem); }
