@@ -295,24 +295,25 @@ test('the guide explains polls, video captions and commands in both languages', 
     const english = path === '/';
     const rows = [...document.querySelectorAll('.commands > div')];
     assert.deepEqual(rows.map(row => [...row.querySelectorAll('dt code')].map(code => code.textContent)), [
-      ['#s', '#stiker'], ['#mute', '#bisu'], ['#cut 3 8'], ['#square', '#kotak'], ['#nobg'], ['#brat'], ['#bratvid'], ['#lang en'], ['#lang id'], ['#help'], ['#menu'],
+      ['#s', '#stiker'], ['#mute', '#bisu'], ['#cut 3 8'], ['#square', '#kotak'], ['#nobg'], ['#meme'], ['#brat'], ['#bratvid'], ['#lang en'], ['#lang id'], ['#help'], ['#menu'],
       ['#report'], ['#feedback'],
     ]);
     const examples = rows.flatMap(row => [...row.querySelectorAll('dd code')].map(code => code.textContent));
     assert.deepEqual(examples, english
-      ? ['#brat I need coffee', '#bratvid I need coffee', '#report The link does not work', '#feedback Please add sticker borders']
-      : ['#brat aku capek', '#bratvid aku capek', '#report link ini gabisa min https://contoh.com', '#feedback min tambahin fitur dari link Instagram.']);
+      ? ['#meme top text | bottom text', '#brat I need coffee', '#bratvid I need coffee', '#report The link does not work', '#feedback Please add sticker borders']
+      : ['#meme teks atas | teks bawah', '#brat aku capek', '#bratvid aku capek', '#report link ini gabisa min https://contoh.com', '#feedback min tambahin fitur dari link Instagram.']);
     assert.match(rows[2].textContent, english ? /10 seconds/ : /10 detik/);
     assert.match(rows[2].textContent, english ? /Reply to a video/ : /Balas videonya/);
     assert.match(rows[3].textContent, english ? /Fill the whole square/ : /kotak penuh/);
     assert.match(rows[4].textContent, english ? /before an image link/ : /sebelum link gambar/);
-    assert.match(rows[5].textContent, english ? /Start the caption with #brat/ : /Tulis #brat di awal keterangan/);
-    assert.match(rows[6].textContent, english ? /animated sticker/ : /stiker teks bergerak/);
-    assert.match(rows[6].textContent, english ? /one word at a time/ : /kata demi kata/);
-    assert.match(rows[6].textContent, english ? /one letter at a time/ : /hurufnya muncul satu per satu/);
-    assert.equal(rows[7].querySelector('dd[lang="en"]').textContent, 'Get replies in English.');
-    assert.equal(rows[8].querySelector('dd[lang="id"]').textContent, 'Aku akan balas pakai bahasa Indonesia.');
-    assert.match(rows[9].textContent, english ? /link to the tutorial video/ : /link ke video tutorial/);
+    assert.match(rows[5].textContent, english ? /on top and at the bottom/ : /di atas dan bawah/);
+    assert.match(rows[6].textContent, english ? /Start the caption with #brat/ : /Tulis #brat di awal keterangan/);
+    assert.match(rows[7].textContent, english ? /animated sticker/ : /stiker teks bergerak/);
+    assert.match(rows[7].textContent, english ? /one word at a time/ : /kata demi kata/);
+    assert.match(rows[7].textContent, english ? /one letter at a time/ : /hurufnya muncul satu per satu/);
+    assert.equal(rows[8].querySelector('dd[lang="en"]').textContent, 'Get replies in English.');
+    assert.equal(rows[9].querySelector('dd[lang="id"]').textContent, 'Aku akan balas pakai bahasa Indonesia.');
+    assert.match(rows[10].textContent, english ? /link to the tutorial video/ : /link ke video tutorial/);
     assert.match(document.querySelector('.contact-commands').textContent, english ? /If enabled/ : /Jika fitur ini aktif/);
     const sources = document.querySelector('.sources').textContent;
     for (const site of ['TikTok', 'Instagram', 'YouTube', 'Threads', 'Reddit', 'X (Twitter)', 'Facebook', 'Pinterest', 'Tenor', 'GIPHY']) {
