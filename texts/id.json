@@ -18,7 +18,7 @@
     },
     "cut": {
       "title": "Potong video",
-      "example": "Tulis #cut 3 8 di caption video untuk mengambil detik 3 sampai 8.\nBatasnya 10 detik."
+      "example": "Tulis #cut 3 8 di caption video untuk mengambil detik 3 sampai 8.\nMaksimal 30 detik dengan suara, atau 60 detik tanpa suara."
     },
     "square": {
       "title": "Penuhi kotak",
