@@ -104,6 +104,8 @@
   .wordmark img {
     flex: none;
     width: clamp(2rem, 4vw, 3rem);
+    /* a percentage lets the link get narrower than its text */
+    max-width: none;
     height: auto;
     transform: rotate(-9deg);
   }
