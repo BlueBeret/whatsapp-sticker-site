@@ -145,14 +145,14 @@ test('json ld has only WebSite and Organization', () => {
   }
 });
 
-test('both WhatsApp links open the bot chat with #help', () => {
+test('both WhatsApp links open the bot chat with #help and their own tag', () => {
   for (const path of INDEX) {
     const links = dom(path).querySelectorAll('a[href^="https://wa.me/"]');
     assert.equal(links.length, 2, path);
-    for (const link of links) {
-      const url = new URL(link.href);
+    const urls = [...links].map((link) => new URL(link.href));
+    assert.deepEqual(urls.map((url) => url.searchParams.get('text')), ['#help ref=web-home', '#help ref=web-tutorial'], path);
+    for (const url of urls) {
       assert.equal(url.pathname, `/${TEST_BOT}`, path);
-      assert.equal(url.searchParams.get('text'), '#help', path);
       assert.equal(url.hash, '', path);
     }
   }
