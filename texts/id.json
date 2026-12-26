@@ -130,7 +130,7 @@
     "linkQuestion": "Kenapa link gagal?",
     "linkAnswer": "Postingan bisa privat atau dihapus. Situs bisa memblokir link publik.",
     "muteQuestion": "Bagaimana mematikan suara?",
-    "muteAnswer": "Tulis #mute di caption video.",
+    "muteAnswer": "Balas video dengan #mute.",
     "cutQuestion": "Bagaimana memotong video?",
     "cutAnswer": "Tulis #cut 3 8 di keterangan video.",
     "offlineQuestion": "Apa yang terjadi saat bot offline?",
