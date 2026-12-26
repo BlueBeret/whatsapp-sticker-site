@@ -120,7 +120,7 @@
     "commands": "WhatsApp bot commands",
     "help": "Get the quick guide and a link to the tutorial video.",
     "mute": "Reply to a video to remove sound. You can also put this command before a link or at the start of a video caption.",
-    "cut": "Keep seconds 3 to 8. Reply to a video, or put the command before a link or at the start of a video caption. The limit is 10 seconds.",
+    "cut": "Keep seconds 3 to 8. Reply to a video, or put the command before a link or at the start of a video caption. The limit is 30 seconds with sound, or 60 seconds without sound.",
     "square": "Fill the whole square and cut the edges. Reply to a photo, video or sticker.",
     "language": "Get replies in English.",
     "photo": "Photos",
