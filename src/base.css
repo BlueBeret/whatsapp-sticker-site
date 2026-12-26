@@ -477,13 +477,22 @@
   .commands > div:first-child { padding-top: 0; }
   .commands dt { flex: 0 0 6em; }
   .commands dd { min-width: 0; }
+  .commands dd div {
+    margin-top: .6em;
+    padding-block: .08em;
+    font: .82em/1.3 ui-monospace, monospace;
+    border-radius: .4em 0 0 .4em;
+    overflow: hidden;
+  }
   .commands dd code {
-    display: block;
-    width: fit-content;
-    margin-top: .5em;
+    display: inline;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
     white-space: normal;
     overflow-wrap: anywhere;
     user-select: all;
+    font: inherit;
+    border-radius: 0 .4em .4em 0;
     background: var(--mint);
   }
   .contact-commands p { margin-block: .25em 1em; }
