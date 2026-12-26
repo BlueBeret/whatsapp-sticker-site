@@ -33,7 +33,10 @@ const LOCALES = { en: 'en_US', id: 'id_ID' };
 const PLACEHOLDER = /\{\{([^{}]+)\}\}/g;
 const CONTENT_SENTINEL = '\u0000stickerweb-content\u0000';
 const FIRST_VIEW_LIMIT = 300000;
+const rows = [['s', 'mute', 'cut', 'square'], ['nobg', 'brat', 'bratvid', 'meme'], ['lang', 'help', 'menu'], ['report', 'feedback']];
+const lessons = new Map(rows.flat().map(key => [key === 's' ? 'tutorial' : 'tutorial/' + key, key]));
 const MEDIA_NAMES = new Set([
+  ...rows.flat().flatMap(key => [`lesson-${key}.mp4`, `lesson-${key}.jpg`]),
   'example-static.webp',
   'example-animated.webp',
   'example-sound.mp4',
@@ -132,6 +135,31 @@ function fill(template, language, texts, vars, where, languageTexts = {}) {
     if (!Object.hasOwn(vars, key)) throw new Error(`${where}: unknown placeholder "${key}"`);
     return String(vars[key]);
   });
+}
+
+function lessonVars(key, lang, copy, mediaNames) {
+  const entry = copy[key];
+  const video = mediaNames.get(`lesson-${key}.mp4`);
+  const poster = mediaNames.get(`lesson-${key}.jpg`);
+  if (video && !poster) throw new Error(`Missing poster for #${key}`);
+  if (poster && !video) throw new Error(`Missing video for #${key}`);
+  const links = rows.map(row => row.map(command => {
+    const current = key === command ? ' aria-current="page"' : '';
+    const href = pagePath(command === 's' ? 'tutorial' : 'tutorial/' + command, lang);
+    const icon = current ? 'M3 12l6 6 12-12' : 'M9 5l7 7-7 7';
+    return `<a href="${href}"${current}><b>#${command}</b> <span>${escapeHtml(copy[command].title)}</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="${icon}"/></svg></a>`;
+  }).join(''));
+  return {
+    command: key,
+    length: key.length,
+    task: escapeHtml(entry.title),
+    example: escapeHtml(entry.example).replace(/#[a-z]+(?: 3 8)?/g, '<strong>$&</strong>'),
+    alias: entry.alias ? `<p class="alias">${escapeHtml(copy.alternative)} ${escapeHtml(entry.alias)}</p>` : '',
+    player: video ? `<video controls playsinline preload="none" aria-labelledby="lesson-title" poster="/media/${poster}" src="/media/${video}"></video>` : '',
+    notice: escapeHtml(video ? copy.failed : copy.soon),
+    row1: links[0], row2: links[1], row3: links[2], row4: links[3],
+  };
 }
 
 function pagePath(name, lang) {
@@ -310,8 +338,11 @@ export async function build({ srcDir, textsDir, mediaDir, botNumber, outDir }) {
     .map((name) => name.slice(0, -'.html'.length))
     .sort();
 
-  for (const name of names) {
-    const templateName = `${name}.html`;
+  const machinePath = join(srcDir, 'machine.svg');
+  const machine = existsSync(machinePath) ? await readFile(machinePath, 'utf8') : '';
+  for (const name of names.flatMap(name => name === 'tutorial' ? [...lessons.keys()] : name)) {
+    const key = lessons.get(name);
+    const templateName = `${key ? 'tutorial' : name}.html`;
     const body = await readFile(join(templatesDir, templateName), 'utf8');
     const pageLanguages = name === '404' ? languages.slice(0, 1) : languages;
     if (pageLanguages.length === 0) {
@@ -321,14 +352,22 @@ export async function build({ srcDir, textsDir, mediaDir, botNumber, outDir }) {
     for (const lang of pageLanguages) {
       const path = pagePath(name, lang);
       const otherLang = lang === 'id' ? 'en' : 'id';
-      const title = lookupText(texts[lang] ?? {}, `page.${name}.title`);
-      const description = lookupText(texts[lang] ?? {}, `page.${name}.description`);
+      const lesson = key && texts[lang].lessons[key];
+      const title = lesson ? `${lesson.title} (#${key}) | Tutorial` : lookupText(texts[lang] ?? {}, `page.${name}.title`);
+      const description = lesson ? lesson.example : lookupText(texts[lang] ?? {}, `page.${name}.description`);
       if (title === undefined) throw new Error(`${templateName}: missing page.${name}.title for language "${lang}"`);
       if (description === undefined) {
         throw new Error(`${templateName}: missing page.${name}.description for language "${lang}"`);
       }
       const vars = {
         ...site,
+        machine,
+        bodyClass: key ? ' class="lessons"' : '',
+        tutorialUrl: pagePath('tutorial', lang),
+        tutorialLink: key
+          ? `<h1><a class="tutorial-link" aria-current="page" href="${path}">Tutorial</a></h1>`
+          : `<a class="tutorial-link" href="${pagePath('tutorial', lang)}">Tutorial</a>`,
+        ...(key && lessonVars(key, lang, texts[lang].lessons, mediaNames)),
         botNumber,
         cssVersion,
         statusVersion,
@@ -403,13 +442,12 @@ export async function build({ srcDir, textsDir, mediaDir, botNumber, outDir }) {
   }
   const assetFiles = [...firstViewAssets].filter((path) => existsSync(path));
   const firstViews = {};
-  for (const [name, path] of [
-    ['index', '/'],
-    ['index', '/id/'],
-  ]) {
-    if (!pages.get(name)?.has(path === '/' ? 'en' : 'id')) continue;
-    const pageFile = join(outDir, ...fileForPath(path).split('/').filter(Boolean));
-    firstViews[path] = await firstViewBytes(outDir, pageFile, assetFiles);
+  for (const [name, langs] of pages) {
+    if (name !== 'index' && !lessons.has(name)) continue;
+    for (const lang of langs) {
+      const path = pagePath(name, lang);
+      firstViews[path] = await firstViewBytes(outDir, outputFile(outDir, path), assetFiles);
+    }
   }
 
   return { files: [...new Set(files)].sort(), firstViewBytes: firstViews };

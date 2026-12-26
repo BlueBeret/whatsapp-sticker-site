@@ -1,4 +1,68 @@
 {
+  "lessons": {
+    "all": "All command videos",
+    "stickers": "Stickers",
+    "helpGroup": "Help and settings",
+    "soon": "Video coming soon",
+    "failed": "Video unavailable",
+    "alternative": "Or",
+    "s": {
+      "title": "Make a sticker",
+      "example": "Reply to a photo with #s.",
+      "alias": "#stiker"
+    },
+    "mute": {
+      "title": "Remove sound",
+      "example": "Add #mute to the video caption.",
+      "alias": "#bisu"
+    },
+    "cut": {
+      "title": "Trim a video",
+      "example": "Add #cut 3 8 to the video caption to keep seconds 3 to 8.\nThe limit is 10 seconds."
+    },
+    "square": {
+      "title": "Fill the square",
+      "example": "Reply to a sticker with #square.",
+      "alias": "#kotak"
+    },
+    "nobg": {
+      "title": "Remove the background",
+      "example": "Add #nobg to a photo caption."
+    },
+    "brat": {
+      "title": "Make a text sticker",
+      "example": "#brat I need coffee"
+    },
+    "bratvid": {
+      "title": "Animate the text",
+      "example": "#bratvid On my way"
+    },
+    "meme": {
+      "title": "Add meme text",
+      "example": "Photo caption\n#meme My plans | Monday",
+      "alias": "#smeme"
+    },
+    "lang": {
+      "title": "Change the language",
+      "example": "#lang en\nen · English, id · Bahasa Indonesia, ms · Bahasa Melayu, es · Español"
+    },
+    "help": {
+      "title": "Get quick help",
+      "example": "#help"
+    },
+    "menu": {
+      "title": "See all commands",
+      "example": "#menu"
+    },
+    "report": {
+      "title": "Report a problem",
+      "example": "#report The link fails\nIf the bot accepts feedback"
+    },
+    "feedback": {
+      "title": "Suggest a feature",
+      "example": "#feedback Please add borders\nIf the bot accepts feedback"
+    }
+  },
   "page": {
     "index": {
       "title": "WhatsApp Sticker Bot for Photos, Videos, GIFs and Links",
