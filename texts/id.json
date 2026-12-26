@@ -147,7 +147,7 @@
     "number": "Kami bisa menyimpan nomor kamu untuk berbagi kabar tentang bot lewat Status WhatsApp.",
     "media": "Kami bisa menyimpan sementara media dari Instagram, TikTok, X, YouTube, Reddit, dan Threads hingga 7 hari.",
     "usage": "Bot menyimpan pilihan bahasa dan jumlah stiker kamu.",
-    "source": "Untuk tahu dari mana pengguna baru datang, bot menghitung jenis pesan pertama dan tag di link-nya. Hitungan ini tidak berisi nomor atau isi pesan kamu.",
+    "source": "Untuk tahu dari mana pengguna baru datang, bot menghitung tag atau jenis pesan pertama. Hitungan ini tidak menunjukkan siapa pengirimnya.",
     "record": "Bot menyimpan catatan singkat setiap stiker yang dikirim selama 24 jam.",
     "channel": "Setelah kirim stiker, bot mengecek daftar follower channel WhatsApp bot. Kalau kamu belum follow, bot mengirim link channel, paling sering 3 hari sekali. Bot menyimpan waktu pengecekan ini sekitar satu minggu dan tidak menyimpan daftarnya."
   },
