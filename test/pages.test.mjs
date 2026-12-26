@@ -574,3 +574,9 @@ test('both languages use the same local recording and poster with versioned URLs
   }
   assert.deepEqual(paths[0], paths[1]);
 });
+
+test('the #cut tutorial gives the limits with and without sound', () => {
+  const example = path => dom(path).querySelector('.lesson-example').textContent;
+  assert.match(example('/tutorial/cut/'), /30 seconds with sound, or 60 seconds without sound/);
+  assert.match(example('/id/tutorial/cut/'), /30 detik dengan suara, atau 60 detik tanpa suara/);
+});
