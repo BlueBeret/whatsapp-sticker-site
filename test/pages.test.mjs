@@ -302,7 +302,7 @@ test('the guide explains polls, video captions and commands in both languages', 
     assert.deepEqual(examples, english
       ? ['#meme top text | bottom text', '#brat I need coffee', '#bratvid I need coffee', '#report The link does not work', '#feedback Please add sticker borders']
       : ['#meme teks atas | teks bawah', '#brat aku capek', '#bratvid aku capek', '#report link ini gabisa min https://contoh.com', '#feedback min tambahin fitur dari link Instagram.']);
-    assert.match(rows[2].textContent, english ? /10 seconds/ : /10 detik/);
+    assert.match(rows[2].textContent, english ? /30 seconds with sound, or 60 seconds without sound/ : /30 detik dengan suara, atau 60 detik tanpa suara/);
     assert.match(rows[2].textContent, english ? /Reply to a video/ : /Balas videonya/);
     assert.match(rows[3].textContent, english ? /Fill the whole square/ : /kotak penuh/);
     assert.match(rows[4].textContent, english ? /before an image link/ : /sebelum link gambar/);
