@@ -477,10 +477,11 @@
   .commands > div:first-child { padding-top: 0; }
   .commands dt { flex: 0 0 6em; }
   .commands dd { min-width: 0; }
+  .commands dd div { margin-top: .5em; line-height: 1.75; }
   .commands dd code {
-    display: block;
-    width: fit-content;
-    margin-top: .5em;
+    display: inline;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
     white-space: normal;
     overflow-wrap: anywhere;
     user-select: all;
