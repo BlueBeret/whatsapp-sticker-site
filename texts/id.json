@@ -1,4 +1,68 @@
 {
+  "lessons": {
+    "all": "Semua video perintah",
+    "stickers": "Stiker",
+    "helpGroup": "Bantuan dan pengaturan",
+    "soon": "Video segera hadir",
+    "failed": "Video tidak tersedia",
+    "alternative": "Atau",
+    "s": {
+      "title": "Buat stiker",
+      "example": "Balas foto dengan #s.",
+      "alias": "#stiker"
+    },
+    "mute": {
+      "title": "Hilangkan suara",
+      "example": "Tulis #mute di caption video.",
+      "alias": "#bisu"
+    },
+    "cut": {
+      "title": "Potong video",
+      "example": "Tulis #cut 3 8 di caption video untuk mengambil detik 3 sampai 8.\nBatasnya 10 detik."
+    },
+    "square": {
+      "title": "Penuhi kotak",
+      "example": "Balas stiker dengan #kotak.",
+      "alias": "#square"
+    },
+    "nobg": {
+      "title": "Hapus latar",
+      "example": "Tulis #nobg di caption foto."
+    },
+    "brat": {
+      "title": "Buat stiker teks",
+      "example": "#brat Aku butuh kopi"
+    },
+    "bratvid": {
+      "title": "Gerakkan teks",
+      "example": "#bratvid Aku di jalan"
+    },
+    "meme": {
+      "title": "Tambahkan teks meme",
+      "example": "Caption foto\n#meme Rencanaku | Hari Senin",
+      "alias": "#smeme"
+    },
+    "lang": {
+      "title": "Ganti bahasa",
+      "example": "#lang id\nen · English, id · Bahasa Indonesia, ms · Bahasa Melayu, es · Español"
+    },
+    "help": {
+      "title": "Lihat panduan singkat",
+      "example": "#help"
+    },
+    "menu": {
+      "title": "Lihat semua perintah",
+      "example": "#menu"
+    },
+    "report": {
+      "title": "Laporkan masalah",
+      "example": "#report Link tidak bisa dibuka\nJika bot menerima masukan"
+    },
+    "feedback": {
+      "title": "Beri saran",
+      "example": "#feedback Tolong tambahkan bingkai\nJika bot menerima masukan"
+    }
+  },
   "page": {
     "index": {
       "title": "Bot Stiker WhatsApp dari Foto, Video, GIF dan Link",
@@ -66,7 +130,7 @@
     "linkQuestion": "Kenapa link gagal?",
     "linkAnswer": "Postingan bisa privat atau dihapus. Situs bisa memblokir link publik.",
     "muteQuestion": "Bagaimana mematikan suara?",
-    "muteAnswer": "Balas video dengan #mute.",
+    "muteAnswer": "Tulis #mute di caption video.",
     "cutQuestion": "Bagaimana memotong video?",
     "cutAnswer": "Tulis #cut 3 8 di keterangan video.",
     "offlineQuestion": "Apa yang terjadi saat bot offline?",

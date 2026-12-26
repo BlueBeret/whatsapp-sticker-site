@@ -1,7 +1,7 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -192,7 +192,7 @@ test('terms name abuse@example.org', () => {
   assert.match(page('/id/terms/'), /blokir/);
 });
 
-test('sitemap lists six pages with alternates', () => {
+test('sitemap lists all pages with alternates', () => {
   assert.ok(report.files.includes('/robots.txt'));
   assert.ok(report.files.includes('/sitemap.xml'));
   const robots = readFileSync(join(out, 'robots.txt'), 'utf8');
@@ -203,7 +203,7 @@ test('sitemap lists six pages with alternates', () => {
   assert.match(sitemap, /^<\?xml version="1.0" encoding="UTF-8"\?>/);
   const xml = new JSDOM(sitemap, { contentType: 'application/xml' }).window.document;
   const urls = [...xml.querySelectorAll('url')];
-  const pages = Object.keys(PAGES).filter((path) => path !== '/404.html');
+  const pages = Object.keys(PAGES).filter((path) => path !== '/404.html').concat(tutorialPaths);
   assert.equal(urls.length, pages.length);
   for (const path of pages) {
     const entry = urls.find((url) => url.querySelector('loc')?.textContent === SITE + path);
@@ -518,4 +518,59 @@ test('each footer credits KLIPY in the page language without a referrer', () => 
     assert.equal(links[0].textContent.trim(), lang === 'id' ? 'Didukung oleh KLIPY' : 'Powered by KLIPY', path);
     assert.ok(links[0].relList.contains('noreferrer'), path);
   }
+});
+
+const commands = ['s', 'mute', 'cut', 'square', 'nobg', 'brat', 'bratvid', 'meme', 'lang', 'help', 'menu', 'report', 'feedback'];
+const tutorialPaths = INDEX.flatMap(home => commands.map(key => home + 'tutorial/' + (key === 's' ? '' : key + '/')));
+
+test('each command has a direct link and a localized poster without a video request', () => {
+  for (const home of INDEX) {
+    const paths = tutorialPaths.filter(path => path.startsWith(home + 'tutorial/'));
+    assert.equal(dom(home).querySelector('#tutorial > .all-lessons').href, paths[0]);
+    for (const [i, path] of paths.entries()) {
+      const document = dom(path);
+      const links = [...document.querySelectorAll('.command-list a')];
+      assert.deepEqual(links.map(link => link.href), paths);
+      assert.deepEqual(links.map(link => link.querySelector('b').textContent), commands.map(key => '#' + key));
+      assert.deepEqual(links.filter(link => link.hasAttribute('aria-current')), [links[i]]);
+      assert.equal(links[i].getAttribute('aria-current'), 'page');
+      assert.equal(document.querySelector('.poster-name').textContent, '#' + commands[i]);
+      assert.ok(document.querySelector('.lesson-example').textContent.includes('#'));
+      assert.ok(document.title.includes(document.querySelector('#lesson-title').textContent));
+      assert.equal(document.querySelector('link[rel=canonical]').href, SITE + path);
+      checkAlternates(document.querySelectorAll('link[hreflang]'), path);
+      assert.equal(document.querySelector('.lang-switch').href, home === '/' ? '/id' + path : path.slice(3));
+      assert.equal(document.documentElement.lang, PAGES[home].lang);
+      assert.equal(document.querySelector('video,source'), null);
+      assert.ok(!page(path).includes(TEST_BOT) && !page(path).includes('wa.me/'));
+      assert.ok(report.firstViewBytes[path] < 300000);
+    }
+  }
+  for (const [path, {lang}] of Object.entries(PAGES)) {
+    assert.equal(dom(path).querySelector('.tutorial-link').href, lang === 'id' ? '/id/tutorial/' : '/tutorial/');
+  }
+});
+
+test('both languages use the same local recording and poster with versioned URLs', async () => {
+  const mediaDir = mkdtempSync(join(root, 'lessons-'));
+  const outDir = join(root, 'recorded');
+  const options = { srcDir: join(WEB, 'src'), textsDir: join(WEB, 'texts'), mediaDir, outDir, botNumber: TEST_BOT };
+  copyFileSync(join(WEB, 'media', 'tutorial-en.mp4'), join(mediaDir, 'lesson-cut.mp4'));
+  await assert.rejects(build(options), /Missing poster for #cut/);
+  copyFileSync(join(WEB, 'media', 'tutorial.jpg'), join(mediaDir, 'lesson-cut.jpg'));
+  const built = await build(options);
+  const paths = [];
+  for (const home of INDEX) {
+    const path = home + 'tutorial/cut/';
+    const html = readFileSync(join(outDir, path, 'index.html'), 'utf8');
+    const video = new JSDOM(html).window.document.querySelector('video');
+    assert.ok(video.controls && video.playsInline && !video.autoplay);
+    assert.equal(video.preload, 'none');
+    assert.match(video.src, /^\/media\/lesson-cut\.[a-f0-9]{8}\.mp4$/);
+    assert.match(video.poster, /^\/media\/lesson-cut\.[a-f0-9]{8}\.jpg$/);
+    assert.ok(built.files.includes(video.src) && built.files.includes(video.poster));
+    assert.ok(built.firstViewBytes[path] < 300000);
+    paths.push([video.src, video.poster]);
+  }
+  assert.deepEqual(paths[0], paths[1]);
 });

@@ -162,6 +162,9 @@
     }
   }
 
+  const lesson = document.querySelector('.lesson-poster video');
+  lesson?.addEventListener('error', () => lesson.remove());
+
   const tutorial = document.querySelector('#tutorial video');
   if (tutorial) trackVideo(tutorial);
 

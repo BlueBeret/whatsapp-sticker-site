@@ -1,0 +1,35 @@
+<div class="lesson-layout">
+  <nav class="command-list" aria-label="Tutorial">
+    <section aria-labelledby="stickers">
+      <h2 id="stickers">{{text:lessons.stickers}}</h2>
+      <div>{{row1}}</div>
+      <div>{{row2}}</div>
+    </section>
+    <section aria-labelledby="settings">
+      <h2 id="settings">{{text:lessons.helpGroup}}</h2>
+      <div>{{row3}}</div>
+      <div>{{row4}}</div>
+    </section>
+  </nav>
+  <section class="lesson" aria-labelledby="lesson-title">
+    <div class="lesson-poster">
+      {{machine}}
+      <svg class="ticket" viewBox="0 0 560 532" aria-hidden="true" fill="none" stroke="#111735" stroke-width="5" stroke-linejoin="round">
+        <g transform="translate(137 270)">
+        <path d="M0 0H219V170L207 162L195 170L183 162L171 170L159 162L147 170L135 162L123 170L111 162L99 170L87 162L75 170L63 162L51 170L39 162L27 170L15 162L0 170Z" fill="#fff9e9"/>
+        <path d="M4 4H215V24H4Z" fill="#d8c9aa" stroke="none"/>
+        <g transform="translate(111 91) rotate(-8)">
+        <rect x="-68" y="-43" width="136" height="87" rx="12" fill="#ff7597" stroke-width="6"/>
+        <path d="M-68-20H68M-68 20H68M-45-42V-21M-16-42V-21M15-42V-21M45-42V-21M-45 42V21M-16 42V21M15 42V21M45 42V21"/>
+        <path d="M-65-39H65V-25H-65Z" fill="#fff" opacity=".28" stroke="none"/>
+        </g></g>
+      </svg>
+      <span class="poster-name length-{{length}}">#{{command}}</span>
+      <span class="lesson-notice">{{notice}}</span>
+      {{player}}
+    </div>
+    <h2 id="lesson-title">{{task}}</h2>
+    <p class="lesson-example">{{example}}</p>
+    {{alias}}
+  </section>
+</div>
