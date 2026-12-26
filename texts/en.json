@@ -18,7 +18,7 @@
     },
     "cut": {
       "title": "Trim a video",
-      "example": "Add #cut 3 8 to the video caption to keep seconds 3 to 8.\nThe limit is 10 seconds."
+      "example": "Add #cut 3 8 to the video caption to keep seconds 3 to 8.\nThe limit is 30 seconds with sound, or 60 seconds without sound."
     },
     "square": {
       "title": "Fill the square",
