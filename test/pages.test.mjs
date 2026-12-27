@@ -323,7 +323,9 @@ test('the guide explains polls, video captions and commands in both languages', 
     assert.match(sources, english ? /direct media link/ : /link langsung ke media/);
     const faq = document.querySelector('.faq-list').textContent;
     assert.match(faq, english ? /Sites can block public links/ : /Situs bisa memblokir link publik/);
-    for (const fact of ['40 MB', 'PNG', 'TikTok', 'YouTube', 'Reddit', 'Pinterest', ...(english ? ['white background', 'last 24 hours', 'separate picture and sound', 'other sites', 'about 32 hours'] : ['latar putih', '24 jam terakhir', 'gambar dan suara terpisah', 'situs lain', 'sekitar 32 jam'])]) {
+    for (const fact of ['40 MB', 'PNG', ...(english
+      ? ['white background', 'last 24 hours', 'no file link', 'All TikTok and YouTube posts', 'Reddit and Pinterest videos', 'separate picture and sound', 'videos from X and Instagram', 'Instagram or Threads stops after about 32 hours']
+      : ['latar putih', '24 jam terakhir', 'tidak punya link file', 'Semua postingan TikTok dan YouTube', 'Video Reddit dan Pinterest', 'gambar dan suara terpisah', 'video dari X dan Instagram', 'Instagram atau Threads mati setelah sekitar 32 jam'])]) {
       assert.ok(faq.includes(fact), fact);
     }
     assert.match(faq, path === '/' ? /caption/ : /keterangan/);
