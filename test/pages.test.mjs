@@ -295,13 +295,13 @@ test('the guide explains polls, video captions and commands in both languages', 
     const english = path === '/';
     const rows = [...document.querySelectorAll('.commands > div')];
     assert.deepEqual(rows.map(row => [...row.querySelectorAll('dt code')].map(code => code.textContent)), [
-      ['#s', '#stiker'], ['#mute', '#bisu'], ['#cut 3 8'], ['#square', '#kotak'], ['#nobg'], ['#meme'], ['#brat'], ['#bratvid'], ['#lang en'], ['#lang id'], ['#help'], ['#menu'],
+      ['#s', '#stiker'], ['#mute', '#bisu'], ['#cut 3 8'], ['#square', '#kotak'], ['#nobg'], ['#meme'], ['#brat'], ['#bratvid'], ['#dl', '#download'], ['#lang en'], ['#lang id'], ['#help'], ['#menu'],
       ['#report'], ['#feedback'],
     ]);
     const examples = rows.flatMap(row => [...row.querySelectorAll('dd code')].map(code => code.textContent));
     assert.deepEqual(examples, english
-      ? ['#meme top text | bottom text', '#brat I need coffee', '#bratvid I need coffee', '#report The link does not work', '#feedback Please add sticker borders']
-      : ['#meme teks atas | teks bawah', '#brat aku capek', '#bratvid aku capek', '#report link ini gabisa min https://contoh.com', '#feedback min tambahin fitur dari link Instagram.']);
+      ? ['#meme top text | bottom text', '#brat I need coffee', '#bratvid I need coffee', '#dl https://example.org/video', '#report The link does not work', '#feedback Please add sticker borders']
+      : ['#meme teks atas | teks bawah', '#brat aku capek', '#bratvid aku capek', '#dl https://contoh.com/video', '#report link ini gabisa min https://contoh.com', '#feedback min tambahin fitur dari link Instagram.']);
     assert.match(rows[2].textContent, english ? /30 seconds with sound, or 60 seconds without sound/ : /30 detik dengan suara, atau 60 detik tanpa suara/);
     assert.match(rows[2].textContent, english ? /Reply to a video/ : /Balas videonya/);
     assert.match(rows[3].textContent, english ? /Fill the whole square/ : /kotak penuh/);
@@ -311,17 +311,22 @@ test('the guide explains polls, video captions and commands in both languages', 
     assert.match(rows[7].textContent, english ? /animated sticker/ : /stiker teks bergerak/);
     assert.match(rows[7].textContent, english ? /one word at a time/ : /kata demi kata/);
     assert.match(rows[7].textContent, english ? /one letter at a time/ : /hurufnya muncul satu per satu/);
-    assert.equal(rows[8].querySelector('dd[lang="en"]').textContent, 'Get replies in English.');
-    assert.equal(rows[9].querySelector('dd[lang="id"]').textContent, 'Aku akan balas pakai bahasa Indonesia.');
-    assert.match(rows[10].textContent, english ? /link to the tutorial video/ : /link ke video tutorial/);
+    assert.match(rows[8].textContent, english ? /reply to a sticker to get it as a picture or a video/ : /balas stiker untuk ambil gambar atau videonya/);
+    assert.equal(rows[9].querySelector('dd[lang="en"]').textContent, 'Get replies in English.');
+    assert.equal(rows[10].querySelector('dd[lang="id"]').textContent, 'Aku akan balas pakai bahasa Indonesia.');
+    assert.match(rows[11].textContent, english ? /link to the tutorial video/ : /link ke video tutorial/);
     assert.match(document.querySelector('.contact-commands').textContent, english ? /If enabled/ : /Jika fitur ini aktif/);
     const sources = document.querySelector('.sources').textContent;
     for (const site of ['TikTok', 'Instagram', 'YouTube', 'Threads', 'Reddit', 'X (Twitter)', 'Facebook', 'Pinterest', 'Tenor', 'GIPHY']) {
       assert.ok(sources.includes(site), site);
     }
     assert.match(sources, english ? /direct media link/ : /link langsung ke media/);
-    assert.match(document.querySelector('.faq-list').textContent, english ? /Sites can block public links/ : /Situs bisa memblokir link publik/);
-    assert.match(document.querySelector('.faq-list').textContent, path === '/' ? /caption/ : /keterangan/);
+    const faq = document.querySelector('.faq-list').textContent;
+    assert.match(faq, english ? /Sites can block public links/ : /Situs bisa memblokir link publik/);
+    for (const fact of ['40 MB', 'PNG', 'TikTok', 'YouTube', 'Reddit', 'Pinterest', ...(english ? ['white background', 'last 24 hours', 'separate picture and sound', 'other sites', 'about 32 hours'] : ['latar putih', '24 jam terakhir', 'gambar dan suara terpisah', 'situs lain', 'sekitar 32 jam'])]) {
+      assert.ok(faq.includes(fact), fact);
+    }
+    assert.match(faq, path === '/' ? /caption/ : /keterangan/);
     assert.ok(document.getElementById('offline').dataset.unknown);
   }
 });
@@ -428,7 +433,7 @@ test('limits appear together with the 50 sticker post cap', () => {
   }
 });
 
-test('landing page has a short hero, three selectable examples and five faq rows', () => {
+test('landing page has a short hero, three selectable examples and seven faq rows', () => {
   for (const path of INDEX) {
     const document = dom(path);
     assert.equal(document.querySelectorAll('h1').length, 1, `${path} has more than one h1`);
@@ -438,11 +443,11 @@ test('landing page has a short hero, three selectable examples and five faq rows
     assert.ok(lead.textContent.trim().split(/\s+/).length <= 16, `${path} hero lead is too long`);
     assert.equal(document.querySelectorAll('.choices button').length, 3);
     assert.ok(document.querySelector('.choices').getAttribute('aria-label'));
-    assert.equal(document.querySelectorAll('.faq-list > details').length, 5, `${path} does not show five faq rows`);
+    assert.equal(document.querySelectorAll('.faq-list > details').length, 7, `${path} does not show seven faq rows`);
     for (const row of document.querySelectorAll('.faq-list > details')) {
       assert.ok(row.querySelector('summary')?.textContent.trim(), `${path} faq row has no question`);
     }
-    for (const answer of document.querySelectorAll('.faq-list p')) {
+    for (const answer of document.querySelectorAll('.faq-list :is(p, li)')) {
       if (answer.querySelector(`a[href="${path}privacy/"]`)) continue;
       const words = answer.textContent.trim().split(/\s+/);
       assert.ok(words.length <= 12, `${path} faq answer is too long: ${answer.textContent.trim()}`);
