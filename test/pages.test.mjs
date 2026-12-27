@@ -293,28 +293,39 @@ test('the guide explains polls, video captions and commands in both languages', 
       ['#help', '#mute', '#cut 3 8']);
     assert.match(document.querySelector('.guide').textContent, path === '/' ? /poll/ : /jajak pendapat/);
     const english = path === '/';
-    const rows = [...document.querySelectorAll('.commands > div')];
-    assert.deepEqual(rows.map(row => [...row.querySelectorAll('dt code')].map(code => code.textContent)), [
-      ['#s', '#stiker'], ['#mute', '#bisu'], ['#cut 3 8'], ['#square', '#kotak'], ['#nobg'], ['#meme'], ['#brat'], ['#bratvid'], ['#dl', '#download'], ['#lang en'], ['#lang id'], ['#help'], ['#menu'],
-      ['#report'], ['#feedback'],
+    // the same groups and the same order as the menu of the bot
+    const groups = [...document.querySelectorAll('.commands')].map(list => [
+      list.previousElementSibling.matches('h3') ? list.previousElementSibling.textContent : '',
+      ...[...list.querySelectorAll('dt')].map(term => [...term.querySelectorAll('code')].map(code => code.textContent).join(' ')),
     ]);
-    const examples = rows.flatMap(row => [...row.querySelectorAll('dd code')].map(code => code.textContent));
+    assert.deepEqual(groups, [
+      ['', '#s #stiker'],
+      [english ? 'Change a photo or video' : 'Ubah foto dan video', '#nobg', '#square #kotak', '#cut 3 8', '#mute #bisu'],
+      [english ? 'Add text' : 'Tambah tulisan', '#meme', '#brat', '#bratvid'],
+      [english ? 'Tools and help' : 'Alat dan bantuan', '#help', '#menu', '#toimg', '#dl #download'],
+      [english ? 'Language' : 'Bahasa', '#lang en', '#lang id', '#lang ms', '#lang es'],
+      ['', '#report', '#feedback'],
+    ]);
+    const examples = [...document.querySelectorAll('.commands dd code')].map(code => code.textContent);
     assert.deepEqual(examples, english
       ? ['#meme top text | bottom text', '#brat I need coffee', '#bratvid I need coffee', '#dl https://example.org/video', '#report The link does not work', '#feedback Please add sticker borders']
       : ['#meme teks atas | teks bawah', '#brat aku capek', '#bratvid aku capek', '#dl https://contoh.com/video', '#report link ini gabisa min https://contoh.com', '#feedback min tambahin fitur dari link Instagram.']);
-    assert.match(rows[2].textContent, english ? /30 seconds with sound, or 60 seconds without sound/ : /30 detik dengan suara, atau 60 detik tanpa suara/);
-    assert.match(rows[2].textContent, english ? /Reply to a video/ : /Balas videonya/);
-    assert.match(rows[3].textContent, english ? /Fill the whole square/ : /kotak penuh/);
-    assert.match(rows[4].textContent, english ? /before an image link/ : /sebelum link gambar/);
-    assert.match(rows[5].textContent, english ? /on top and at the bottom/ : /di atas dan bawah/);
-    assert.match(rows[6].textContent, english ? /Start the caption with #brat/ : /Tulis #brat di awal keterangan/);
-    assert.match(rows[7].textContent, english ? /animated sticker/ : /stiker teks bergerak/);
-    assert.match(rows[7].textContent, english ? /one word at a time/ : /kata demi kata/);
-    assert.match(rows[7].textContent, english ? /one letter at a time/ : /hurufnya muncul satu per satu/);
-    assert.match(rows[8].textContent, english ? /reply to a sticker to get it as a picture or a video/ : /balas stiker untuk ambil gambar atau videonya/);
-    assert.equal(rows[9].querySelector('dd[lang="en"]').textContent, 'Get replies in English.');
-    assert.equal(rows[10].querySelector('dd[lang="id"]').textContent, 'Aku akan balas pakai bahasa Indonesia.');
-    assert.match(rows[11].textContent, english ? /link to the tutorial video/ : /link ke video tutorial/);
+    const answers = Object.fromEntries([...document.querySelectorAll('.commands > div')].map(row => [row.querySelector('dt code').textContent, row.querySelector('dd').textContent]));
+    for (const [command, en, id] of [
+      ['#cut 3 8', /Reply to a video.*30 seconds with sound, or 60 seconds without sound/, /Balas videonya.*30 detik dengan suara, atau 60 detik tanpa suara/],
+      ['#square', /Fill the whole square/, /kotak penuh/],
+      ['#nobg', /before an image link/, /sebelum link gambar/],
+      ['#meme', /on top and at the bottom/, /di atas dan bawah/],
+      ['#brat', /Start the caption with #brat/, /Tulis #brat di awal keterangan/],
+      ['#bratvid', /animated sticker.*one word at a time.*one letter at a time/, /stiker teks bergerak.*kata demi kata.*hurufnya muncul satu per satu/],
+      ['#toimg', /^Reply to a sticker to get it as a picture\. An animated sticker becomes a video\.$/, /^Balas stiker untuk ambil gambarnya\. Stiker bergerak jadi video\.$/],
+      ['#dl', /^Get the file of a link\. It also works as a reply to a sticker\./, /^Unduh file dari link\. Bisa juga untuk balas stiker\./],
+      ['#help', /link to the tutorial video/, /link ke video tutorial/],
+    ]) assert.match(answers[command], english ? en : id, command);
+    for (const [lang, text] of [['en', 'Get replies in English.'], ['id', 'Aku akan balas pakai bahasa Indonesia.'], ['ms', 'Terima balasan dalam bahasa Melayu.'], ['es', 'Recibe respuestas en español.']]) {
+      assert.equal(document.querySelector(`.commands dd[lang="${lang}"]`).textContent, text);
+      assert.equal(answers['#lang ' + lang], text);
+    }
     assert.match(document.querySelector('.contact-commands').textContent, english ? /If enabled/ : /Jika fitur ini aktif/);
     const sources = document.querySelector('.sources').textContent;
     for (const site of ['TikTok', 'Instagram', 'YouTube', 'Threads', 'Reddit', 'X (Twitter)', 'Facebook', 'Pinterest', 'Tenor', 'GIPHY']) {
@@ -324,8 +335,10 @@ test('the guide explains polls, video captions and commands in both languages', 
     const faq = document.querySelector('.faq-list').textContent;
     assert.match(faq, english ? /Sites can block public links/ : /Situs bisa memblokir link publik/);
     for (const fact of ['40 MB', 'PNG', ...(english
-      ? ['white background', 'last 24 hours', 'no file link', 'All TikTok and YouTube posts', 'Reddit and Pinterest videos', 'separate picture and sound', 'videos from X and Instagram', 'Instagram or Threads stops after about 32 hours']
-      : ['latar putih', '24 jam terakhir', 'tidak punya link file', 'Semua postingan TikTok dan YouTube', 'Video Reddit dan Pinterest', 'gambar dan suara terpisah', 'video dari X dan Instagram', 'Instagram atau Threads mati setelah sekitar 32 jam'])]) {
+      ? ['white background', 'last 24 hours', 'no file link', 'All TikTok and YouTube posts', 'Reddit and Pinterest videos', 'separate picture and sound', 'videos from X and Instagram', 'Instagram or Threads stops after about 32 hours',
+        'A file can have up to 40 MB.', 'For a larger file, you get only its public link.', 'A file above 40 MB without a public link cannot arrive.', 'A link can open a lower quality version.']
+      : ['latar putih', '24 jam terakhir', 'tidak punya link file', 'Semua postingan TikTok dan YouTube', 'Video Reddit dan Pinterest', 'gambar dan suara terpisah', 'video dari X dan Instagram', 'Instagram atau Threads mati setelah sekitar 32 jam',
+        'Ukuran file maksimal 40 MB.', 'Kalau lebih besar, kamu cuma dapat link publiknya.', 'File di atas 40 MB tanpa link publik tidak bisa dikirim.', 'Link bisa membuka versi dengan kualitas lebih rendah.'])]) {
       assert.ok(faq.includes(fact), fact);
     }
     assert.match(faq, path === '/' ? /caption/ : /keterangan/);
