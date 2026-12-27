@@ -335,10 +335,10 @@ test('the guide explains polls, video captions and commands in both languages', 
     const faq = document.querySelector('.faq-list').textContent;
     assert.match(faq, english ? /Sites can block public links/ : /Situs bisa memblokir link publik/);
     for (const fact of ['40 MB', 'PNG', ...(english
-      ? ['white background', 'last 24 hours', 'no file link', 'All TikTok and YouTube posts', 'Reddit and Pinterest videos', 'separate picture and sound', 'videos from X and Instagram', 'Instagram or Threads stops after about 32 hours',
-        'A file can have up to 40 MB.', 'For a larger file, you get only its public link.', 'A file above 40 MB without a public link cannot arrive.', 'A link can open a lower quality version.']
-      : ['latar putih', '24 jam terakhir', 'tidak punya link file', 'Semua postingan TikTok dan YouTube', 'Video Reddit dan Pinterest', 'gambar dan suara terpisah', 'video dari X dan Instagram', 'Instagram atau Threads mati setelah sekitar 32 jam',
-        'Ukuran file maksimal 40 MB.', 'Kalau lebih besar, kamu cuma dapat link publiknya.', 'File di atas 40 MB tanpa link publik tidak bisa dikirim.', 'Link bisa membuka versi dengan kualitas lebih rendah.'])]) {
+      ? ['white background', 'last 24 hours', 'Some files have no file link, for example:', 'All TikTok and YouTube posts', 'Reddit and Pinterest videos', 'separate picture and sound', 'videos from X and Instagram', 'Instagram or Threads stops after about 32 hours',
+        'A file can have up to 40 MB.', 'For a larger file, you get only its public link.', 'Above 40 MB without a public link, you get only a notice.', 'With separate picture and sound, a link can open lower quality.']
+      : ['latar putih', '24 jam terakhir', 'Sebagian file tidak punya link, misalnya:', 'Semua postingan TikTok dan YouTube', 'Video Reddit dan Pinterest', 'gambar dan suara terpisah', 'video dari X dan Instagram', 'Instagram atau Threads mati setelah sekitar 32 jam',
+        'Ukuran file maksimal 40 MB.', 'Kalau lebih besar, kamu cuma dapat link publiknya.', 'Di atas 40 MB tanpa link publik, kamu cuma dapat pemberitahuan.', 'Kalau gambar dan suara terpisah, kualitas link bisa lebih rendah.'])]) {
       assert.ok(faq.includes(fact), fact);
     }
     assert.match(faq, path === '/' ? /caption/ : /keterangan/);
