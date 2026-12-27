@@ -479,6 +479,7 @@
   .sources h3 { margin: 1em 0 .25em; }
   .sources p { max-width: 42ch; }
   .sources p + p { margin-top: .6em; }
+  #commands h3 { margin: 1.4em 0 .7em; }
   .commands > div { display: flex; gap: 1rem; padding-block: .9rem; border-bottom: 1px solid #11173538; }
   .commands > div:first-child { padding-top: 0; }
   .commands dt { flex: 0 0 6em; }
