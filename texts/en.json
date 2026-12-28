@@ -86,6 +86,7 @@
     "terms": "Terms",
     "langSwitch": "Bahasa Indonesia",
     "langShort": "ID",
+    "channel": "WhatsApp channel",
     "x": "X (Twitter)",
     "klipy": "Powered by KLIPY",
     "xLabel": "WhatsApp Sticker Bot on X",
@@ -99,7 +100,8 @@
     "title": "Make WhatsApp",
     "accent": "stickers.",
     "intro": "Send a photo, video, GIF or link. Get a sticker back in the same chat.",
-    "cta": "Chat on WhatsApp"
+    "cta": "Chat on WhatsApp",
+    "numberUpdates": "Find the latest bot number on our"
   },
   "examples": {
     "title": "Choose a sticker example",

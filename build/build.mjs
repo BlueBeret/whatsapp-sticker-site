@@ -19,6 +19,7 @@ const WEB_ROOT = resolve(HERE, '..');
 const SITE = new URL(process.env.SITE_URL || 'https://site.example.org').origin;
 const site = {
   siteUrl: SITE,
+  channelUrl: process.env.CHANNEL_URL || 'https://whatsapp.com/channel/0029Vb9Rr0cBKfhybLyxRy2i',
   profileUrl: process.env.PROFILE_URL || 'https://example.org/profile',
   postUrl: process.env.POST_URL || 'https://example.org/post',
   postAuthor: process.env.POST_AUTHOR || '@example',
