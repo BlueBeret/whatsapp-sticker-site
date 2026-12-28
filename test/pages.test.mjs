@@ -546,12 +546,21 @@ const tutorialPaths = INDEX.flatMap(home => commands.map(key => home + 'tutorial
 test('each footer and both home pages link to the WhatsApp channel', () => {
   const url = 'https://whatsapp.com/channel/0029Vb9Rr0cBKfhybLyxRy2i';
   for (const path of [...Object.keys(PAGES), ...tutorialPaths]) {
-    const label = path.startsWith('/id/') ? 'Saluran WhatsApp' : 'WhatsApp channel';
+    const indonesian = path.startsWith('/id/');
+    const label = indonesian ? 'Saluran WhatsApp' : 'WhatsApp channel';
     const document = dom(path);
     for (const section of INDEX.includes(path) ? ['.hero-copy', 'footer'] : ['footer']) {
       const links = document.querySelectorAll(`${section} a[href="${url}"]`);
       assert.equal(links.length, 1, `${path} ${section}`);
-      assert.equal(links[0].textContent.trim(), label, path);
+      if (section === 'footer') {
+        assert.equal(links[0].textContent.trim(), label, path);
+      } else {
+        const chat = document.querySelector('.hero-copy .btn-primary');
+        assert.equal(chat.nextElementSibling, links[0], path);
+        assert.equal(links[0].textContent.trim(), indonesian ? 'Ikuti saluran' : 'Join channel', path);
+        assert.equal(links[0].target, '_blank', path);
+        assert.equal(links[0].parentElement.nextElementSibling, document.querySelector('.totals'), path);
+      }
       assert.ok(links[0].relList.contains('noreferrer'), path);
     }
   }

@@ -99,9 +99,9 @@
   "hero": {
     "title": "Make WhatsApp",
     "accent": "stickers.",
-    "intro": "Send a photo, video, GIF or link. Get a sticker back in the same chat.",
+    "intro": "Send a photo, video, GIF or link.\nGet a sticker back in the same chat.",
     "cta": "Chat on WhatsApp",
-    "numberUpdates": "Find the latest bot number on our"
+    "joinChannel": "Join channel"
   },
   "examples": {
     "title": "Choose a sticker example",
