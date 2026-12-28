@@ -540,8 +540,17 @@ test('each footer credits KLIPY in the page language without a referrer', () => 
   }
 });
 
-const commands = ['s', 'mute', 'cut', 'square', 'nobg', 'brat', 'bratvid', 'meme', 'lang', 'help', 'menu', 'report', 'feedback'];
-const tutorialPaths = INDEX.flatMap(home => commands.map(key => home + 'tutorial/' + (key === 's' ? '' : key + '/')));
+const lessonRows = [
+  ['#s', 'Audio', '#mute', '#cut', '#square'],
+  ['#nobg', '#brat', '#bratvid', '#meme'],
+  ['#lang', '#help', '#menu'],
+  ['#report', '#feedback'],
+];
+const labels = lessonRows.flat();
+const tutorialPaths = INDEX.flatMap(home => labels.map(label => {
+  const key = label.replace('#', '').toLowerCase();
+  return home + 'tutorial/' + (key === 's' ? '' : key + '/');
+}));
 
 test('each footer and both home pages link to the WhatsApp channel', () => {
   const url = 'https://whatsapp.com/channel/0029Vb9Rr0cBKfhybLyxRy2i';
@@ -566,7 +575,7 @@ test('each footer and both home pages link to the WhatsApp channel', () => {
   }
 });
 
-test('each command has a direct link and a localized poster without a video request', () => {
+test('each lesson has a direct link and a localized poster without a video request', () => {
   for (const home of INDEX) {
     const paths = tutorialPaths.filter(path => path.startsWith(home + 'tutorial/'));
     assert.equal(dom(home).querySelector('#tutorial > .all-lessons').href, paths[0]);
@@ -574,10 +583,11 @@ test('each command has a direct link and a localized poster without a video requ
       const document = dom(path);
       const links = [...document.querySelectorAll('.command-list a')];
       assert.deepEqual(links.map(link => link.href), paths);
-      assert.deepEqual(links.map(link => link.querySelector('b').textContent), commands.map(key => '#' + key));
+      const rows = [...document.querySelectorAll('.command-list section div')];
+      assert.deepEqual(rows.map(row => [...row.querySelectorAll('a b')].map(b => b.textContent)), lessonRows);
       assert.deepEqual(links.filter(link => link.hasAttribute('aria-current')), [links[i]]);
       assert.equal(links[i].getAttribute('aria-current'), 'page');
-      assert.equal(document.querySelector('.poster-name').textContent, '#' + commands[i]);
+      assert.equal(document.querySelector('.poster-name').textContent, labels[i]);
       assert.ok(document.querySelector('.lesson-example').textContent.includes('#'));
       assert.ok(document.title.includes(document.querySelector('#lesson-title').textContent));
       assert.equal(document.querySelector('link[rel=canonical]').href, SITE + path);
@@ -594,28 +604,51 @@ test('each command has a direct link and a localized poster without a video requ
   }
 });
 
+test('the Audio lesson explains both replies without a new command', () => {
+  for (const home of INDEX) {
+    const document = dom(home + 'tutorial/audio/');
+    const english = home === '/';
+    const title = english ? 'Add your own sound' : 'Tambahkan suara sendiri';
+    assert.equal(document.title, title + ' (Audio) | Tutorial');
+    assert.equal(document.querySelector('#lesson-title').textContent, title);
+    assert.equal(document.querySelector('.site-header').dataset.offline, document.querySelector('#offline').textContent);
+    assert.equal(document.querySelector('.alias'), null);
+    assert.doesNotMatch(document.body.textContent, /#audio|#sound/i);
+    const example = document.querySelector('.lesson-example');
+    assert.match(example.textContent, english ? /voice note or audio file/ : /pesan suara atau file audio/);
+    assert.match(example.textContent, english ? /first 30 seconds\.\nYou can also reply with a link/ : /30 detik pertama\.\nKamu juga bisa membalas dengan tautan/);
+    assert.match(example.textContent, english ? /choose one\./ : /pilih satu\./);
+    assert.deepEqual([...example.querySelectorAll('strong')].map(node => node.textContent), ['#s', '#s']);
+  }
+});
+
 test('both languages use the same local recording and poster with versioned URLs', async () => {
   const mediaDir = mkdtempSync(join(root, 'lessons-'));
   const outDir = join(root, 'recorded');
   const options = { srcDir: join(WEB, 'src'), textsDir: join(WEB, 'texts'), mediaDir, outDir, botNumber: TEST_BOT };
+  copyFileSync(join(WEB, 'media', 'tutorial-en.mp4'), join(mediaDir, 'lesson-audio.mp4'));
+  await assert.rejects(build(options), /Missing poster for Audio/);
+  copyFileSync(join(WEB, 'media', 'tutorial.jpg'), join(mediaDir, 'lesson-audio.jpg'));
   copyFileSync(join(WEB, 'media', 'tutorial-en.mp4'), join(mediaDir, 'lesson-cut.mp4'));
   await assert.rejects(build(options), /Missing poster for #cut/);
   copyFileSync(join(WEB, 'media', 'tutorial.jpg'), join(mediaDir, 'lesson-cut.jpg'));
   const built = await build(options);
-  const paths = [];
-  for (const home of INDEX) {
-    const path = home + 'tutorial/cut/';
-    const html = readFileSync(join(outDir, path, 'index.html'), 'utf8');
-    const video = new JSDOM(html).window.document.querySelector('video');
-    assert.ok(video.controls && video.playsInline && !video.autoplay);
-    assert.equal(video.preload, 'none');
-    assert.match(video.src, /^\/media\/lesson-cut\.[a-f0-9]{8}\.mp4$/);
-    assert.match(video.poster, /^\/media\/lesson-cut\.[a-f0-9]{8}\.jpg$/);
-    assert.ok(built.files.includes(video.src) && built.files.includes(video.poster));
-    assert.ok(built.firstViewBytes[path] < 300000);
-    paths.push([video.src, video.poster]);
+  for (const key of ['cut', 'audio']) {
+    const paths = [];
+    for (const home of INDEX) {
+      const path = home + 'tutorial/' + key + '/';
+      const html = readFileSync(join(outDir, path, 'index.html'), 'utf8');
+      const video = new JSDOM(html).window.document.querySelector('video');
+      assert.ok(video.controls && video.playsInline && !video.autoplay);
+      assert.equal(video.preload, 'none');
+      assert.match(video.src, new RegExp(`^/media/lesson-${key}[.][a-f0-9]{8}[.]mp4$`));
+      assert.match(video.poster, new RegExp(`^/media/lesson-${key}[.][a-f0-9]{8}[.]jpg$`));
+      assert.ok(built.files.includes(video.src) && built.files.includes(video.poster));
+      assert.ok(built.firstViewBytes[path] < 300000);
+      paths.push([video.src, video.poster]);
+    }
+    assert.deepEqual(paths[0], paths[1]);
   }
-  assert.deepEqual(paths[0], paths[1]);
 });
 
 test('the #cut tutorial gives the limits with and without sound', () => {

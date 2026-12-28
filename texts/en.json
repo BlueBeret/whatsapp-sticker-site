@@ -11,6 +11,10 @@
       "example": "Reply to a photo with #s.",
       "alias": "#stiker"
     },
+    "audio": {
+      "title": "Add your own sound",
+      "example": "Reply to a voice note or audio file with a photo, video or sticker. In groups, send a photo or video with #s. The bot uses the first 30 seconds.\nYou can also reply with a link. In groups, use #s with the link. For a post with several items, choose one."
+    },
     "mute": {
       "title": "Remove sound",
       "example": "Add #mute to the video caption.",

@@ -34,7 +34,7 @@ const LOCALES = { en: 'en_US', id: 'id_ID' };
 const PLACEHOLDER = /\{\{([^{}]+)\}\}/g;
 const CONTENT_SENTINEL = '\u0000stickerweb-content\u0000';
 const FIRST_VIEW_LIMIT = 300000;
-const rows = [['s', 'mute', 'cut', 'square'], ['nobg', 'brat', 'bratvid', 'meme'], ['lang', 'help', 'menu'], ['report', 'feedback']];
+const rows = [['s', 'audio', 'mute', 'cut', 'square'], ['nobg', 'brat', 'bratvid', 'meme'], ['lang', 'help', 'menu'], ['report', 'feedback']];
 const lessons = new Map(rows.flat().map(key => [key === 's' ? 'tutorial' : 'tutorial/' + key, key]));
 const MEDIA_NAMES = new Set([
   ...rows.flat().flatMap(key => [`lesson-${key}.mp4`, `lesson-${key}.jpg`]),
@@ -138,21 +138,25 @@ function fill(template, language, texts, vars, where, languageTexts = {}) {
   });
 }
 
+function lessonLabel(key) {
+  return key === 'audio' ? 'Audio' : '#' + key;
+}
+
 function lessonVars(key, lang, copy, mediaNames) {
   const entry = copy[key];
   const video = mediaNames.get(`lesson-${key}.mp4`);
   const poster = mediaNames.get(`lesson-${key}.jpg`);
-  if (video && !poster) throw new Error(`Missing poster for #${key}`);
-  if (poster && !video) throw new Error(`Missing video for #${key}`);
+  if (video && !poster) throw new Error(`Missing poster for ${lessonLabel(key)}`);
+  if (poster && !video) throw new Error(`Missing video for ${lessonLabel(key)}`);
   const links = rows.map(row => row.map(command => {
     const current = key === command ? ' aria-current="page"' : '';
     const href = pagePath(command === 's' ? 'tutorial' : 'tutorial/' + command, lang);
     const icon = current ? 'M3 12l6 6 12-12' : 'M9 5l7 7-7 7';
-    return `<a href="${href}"${current}><b>#${command}</b> <span>${escapeHtml(copy[command].title)}</span>
+    return `<a href="${href}"${current}><b>${lessonLabel(command)}</b> <span>${escapeHtml(copy[command].title)}</span>
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="${icon}"/></svg></a>`;
   }).join(''));
   return {
-    command: key,
+    label: lessonLabel(key),
     length: key.length,
     task: escapeHtml(entry.title),
     example: escapeHtml(entry.example).replace(/#[a-z]+(?: 3 8)?/g, '<strong>$&</strong>'),
@@ -354,7 +358,7 @@ export async function build({ srcDir, textsDir, mediaDir, botNumber, outDir }) {
       const path = pagePath(name, lang);
       const otherLang = lang === 'id' ? 'en' : 'id';
       const lesson = key && texts[lang].lessons[key];
-      const title = lesson ? `${lesson.title} (#${key}) | Tutorial` : lookupText(texts[lang] ?? {}, `page.${name}.title`);
+      const title = lesson ? `${lesson.title} (${lessonLabel(key)}) | Tutorial` : lookupText(texts[lang] ?? {}, `page.${name}.title`);
       const description = lesson ? lesson.example : lookupText(texts[lang] ?? {}, `page.${name}.description`);
       if (title === undefined) throw new Error(`${templateName}: missing page.${name}.title for language "${lang}"`);
       if (description === undefined) {

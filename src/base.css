@@ -730,9 +730,15 @@
 .lessons .site-actions :is(.jump, .x-link, .lang-full) { display: none; }
 .lessons .lang-switch { border: none; padding: 0; font-size: .875rem; gap: 4px; }
 .lessons .lang-switch::after { content: '⌄'; padding-bottom: 4px; }
-.lessons #offline { min-height: 24px; font-size: .8125rem; line-height: 1rem; padding: 4px; }
-.lessons [hidden]#offline { height: 24px; overflow: hidden; }
-.lessons .site-header { background: var(--paper); }
+.lessons .site-header { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--paper); }
+.lessons .site-header::after, .lessons #offline {
+  grid-area: 2 / 1;
+  font-size: .8125rem;
+  font-weight: 700;
+  line-height: 1rem;
+  padding: 4px;
+}
+.lessons .site-header::after { content: attr(data-offline); visibility: hidden; }
 .lessons .bar { background: var(--blue); max-width: none; }
 .lessons .site-footer { background: var(--blue); }
 .lessons .footer-links { font-size: .85rem; gap: 0 1rem; padding-block: .5rem; }
@@ -826,8 +832,7 @@
 .lesson .alias { color: var(--blue); font-weight: 700; margin-top: 4px; font-size: .9375rem; }
 @media (width < 960px), (height <= 500px) {
   .command-list :is(h2, span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .command-list a:not([aria-current]) svg { visibility: hidden; }
-  .command-list a:not([aria-current]) b { transform: translateX(6px); }
+  .command-list svg { display: none; }
 }
 @media (min-width: 568px) and (max-height: 500px) {
   .lesson-layout { display: grid; max-width: none; grid-template-columns: minmax(282px, 1fr) minmax(0, 1fr); gap: 14px; padding: 6px 2% 12px; }
