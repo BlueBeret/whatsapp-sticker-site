@@ -135,7 +135,7 @@
   .workshop {
     position: relative;
     overflow: clip;
-    padding-bottom: 1.7rem;
+    padding-bottom: 2.35rem;
   }
 
   .workshop::before {
@@ -164,8 +164,10 @@
     padding-block: 0 .9rem;
   }
 
+  .hero-copy { min-width: 0; padding-block: 1rem .25rem; }
+
   .hero h1 {
-    font-size: clamp(2.28rem, 11.6vw, 5rem);
+    font-size: min(11.25vw, 4.8rem);
     line-height: .93;
     letter-spacing: -.025em;
     -webkit-text-stroke: .055em var(--ink);
@@ -175,19 +177,40 @@
 
   .hero h1 span {
     display: table;
-    margin: .025em auto 0;
+    margin: .07em auto 0;
     color: var(--yellow);
-    font-size: 1.2em;
+    font-size: 1.28em;
     transform: rotate(-4deg);
   }
 
   .hero-lead {
-    max-width: 35ch;
-    margin: 1.3em auto 1.1em;
-    font-size: clamp(1.125rem, 1.85vw, 1.55rem);
-    line-height: 1.34;
+    margin: 1.25em auto 1.2em;
+    font-size: clamp(1rem, 4.97vw, 1.36rem);
+    line-height: 1.43;
+    white-space: pre-line;
     text-wrap: balance;
   }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem 1.16rem;
+  }
+
+  .channel-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .4em;
+    min-height: 44px;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .055em;
+    text-transform: uppercase;
+  }
+
+  .channel-link svg { width: 1.1em; flex: none; }
 
   .btn-primary {
     @apply rounded-full font-bold;
@@ -205,10 +228,18 @@
     line-height: 1.2;
   }
 
+  .hero-actions .btn-primary {
+    font-size: .99rem;
+    gap: .49em;
+    padding: .6em 1em;
+    border-width: 2px;
+    box-shadow: 0 3px 0 var(--ink), inset 0 2px 0 #fff7;
+  }
+
   .btn-primary svg { width: 1.25em; flex: none; }
   .btn-primary:hover { background: #99ffcd; transform: translateY(-2px); box-shadow: 0 7px 0; }
   .btn-primary:active { transform: translateY(4px); box-shadow: 0 1px 0; }
-  .totals { min-height: 1.5em; margin-top: 1.2rem; font-size: clamp(.95rem, 1.4vw, 1.14rem); }
+  .totals { min-height: 1.5em; margin-top: 1.35rem; font-size: .9rem; color: #f3f1ff; }
   #users, #count { font-weight: 700; font-variant-numeric: tabular-nums; }
 
   .sheet {
@@ -596,11 +627,14 @@
     .guide { row-gap: 1.75rem; grid-template-rows: auto 1fr; }
     #commands { grid-area: 1 / 2 / 3 / 3; }
     .hero { text-align: left; gap: 2%; padding-bottom: 1.2rem; }
-    .hero-copy { padding-bottom: 2.5rem; }
-    .hero h1 { font-size: min(8.6vw, 7.1rem); }
-    .hero h1 span { margin-left: 0; font-size: 1.055em; }
-    .hero-lead { margin-inline: 0; margin-block: 1.55em 1.15em; }
-    .totals { margin-left: .4rem; }
+    .hero-copy { padding-block: 0 1.35rem; }
+    .hero h1 { font-size: min(5.63vw, 4.65rem); }
+    .hero h1 span { margin: .12em 0 0; font-size: 1.36em; }
+    .hero-lead { margin: 1.35em 0 1.37em; font-size: clamp(1.125rem, 2vw, 1.53rem); }
+    .hero-actions { justify-content: flex-start; column-gap: min(2.2vw, 1.75rem); }
+    .hero-actions .btn-primary { font-size: clamp(.95rem, 1.5vw, 1.1rem); padding-inline: 1.1em; min-height: 49px; }
+    .channel-link { font-size: clamp(.8rem, 1.35vw, .976rem); gap: .65em; }
+    .totals { margin-top: 1.65rem; font-size: 1rem; }
     .sheet { width: min(100%, 36rem); }
     .steps { grid-template-columns: repeat(3, 1fr); gap: 3%; }
     .steps svg { display: block; position: absolute; width: 31%; top: 8%; left: 89%; }
@@ -622,7 +656,12 @@
 
   @media (max-width: 767px) {
     .workshop::before { mask-image: radial-gradient(ellipse 85% 35% at 50% 72%, black, transparent); }
-    .hero h1:lang(id) { font-size: min(13.5vw, 5rem); }
+  }
+
+  @media (max-width: 374px) {
+    .hero-actions { column-gap: .75rem; }
+    .hero-actions .btn-primary { font-size: clamp(.875rem, 4.35vw, .99rem); padding-inline: .7em; gap: .4em; }
+    .channel-link { font-size: .75rem; letter-spacing: .03em; }
   }
 
   @media (max-width: 420px), (min-width: 768px) and (max-width: 865px) {
@@ -632,8 +671,6 @@
   @media (min-width: 768px) and (max-height: 740px) {
     .bar { padding-block: .7rem .35rem; }
     .hero { padding-bottom: .4rem; }
-    .hero h1 { font-size: min(8.6vw, 5.35rem); }
-    .hero-lead { font-size: 1.25rem; margin-block: 1.25em 1em; }
     .sheet { max-width: 26.5rem; }
   }
 
