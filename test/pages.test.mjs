@@ -543,6 +543,20 @@ test('each footer credits KLIPY in the page language without a referrer', () => 
 const commands = ['s', 'mute', 'cut', 'square', 'nobg', 'brat', 'bratvid', 'meme', 'lang', 'help', 'menu', 'report', 'feedback'];
 const tutorialPaths = INDEX.flatMap(home => commands.map(key => home + 'tutorial/' + (key === 's' ? '' : key + '/')));
 
+test('each footer and both home pages link to the WhatsApp channel', () => {
+  const url = 'https://whatsapp.com/channel/0029Vb9Rr0cBKfhybLyxRy2i';
+  for (const path of [...Object.keys(PAGES), ...tutorialPaths]) {
+    const label = path.startsWith('/id/') ? 'Saluran WhatsApp' : 'WhatsApp channel';
+    const document = dom(path);
+    for (const section of INDEX.includes(path) ? ['.hero-copy', 'footer'] : ['footer']) {
+      const links = document.querySelectorAll(`${section} a[href="${url}"]`);
+      assert.equal(links.length, 1, `${path} ${section}`);
+      assert.equal(links[0].textContent.trim(), label, path);
+      assert.ok(links[0].relList.contains('noreferrer'), path);
+    }
+  }
+});
+
 test('each command has a direct link and a localized poster without a video request', () => {
   for (const home of INDEX) {
     const paths = tutorialPaths.filter(path => path.startsWith(home + 'tutorial/'));

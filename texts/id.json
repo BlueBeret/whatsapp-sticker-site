@@ -86,6 +86,7 @@
     "terms": "Ketentuan",
     "langSwitch": "English",
     "langShort": "EN",
+    "channel": "Saluran WhatsApp",
     "x": "X (Twitter)",
     "klipy": "Didukung oleh KLIPY",
     "xLabel": "WhatsApp Sticker Bot di X",
@@ -99,7 +100,8 @@
     "title": "Buat stiker",
     "accent": "WhatsApp.",
     "intro": "Kirim foto, video, GIF atau link. Bot membalas dengan stiker di chat yang sama.",
-    "cta": "Chat di WhatsApp"
+    "cta": "Chat di WhatsApp",
+    "numberUpdates": "Cek nomor bot terbaru di"
   },
   "examples": {
     "title": "Pilih contoh stiker",
