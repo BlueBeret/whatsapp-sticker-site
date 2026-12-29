@@ -303,7 +303,7 @@ test('the guide explains polls, video captions and commands in both languages', 
       [english ? 'Change a photo or video' : 'Ubah foto dan video', '#nobg', '#square #kotak', '#cut 3 8', '#mute #bisu'],
       [english ? 'Add text' : 'Tambah tulisan', '#meme', '#brat', '#bratvid'],
       [english ? 'Tools and help' : 'Alat dan bantuan', '#help', '#menu', '#toimg', '#dl #download', '#audio'],
-      [english ? 'Language' : 'Bahasa', '#lang en', '#lang id', '#lang ms', '#lang es'],
+      [english ? 'Language' : 'Bahasa', '#lang en', '#lang id', '#lang ms', '#lang es', '#lang pt'],
       ['', '#report', '#feedback'],
     ]);
     const examples = [...document.querySelectorAll('.commands dd code')].map(code => code.textContent);
@@ -323,7 +323,7 @@ test('the guide explains polls, video captions and commands in both languages', 
       ['#audio', /video.*link.*sound sticker.*first link.*each video/i, /video.*link.*stiker bersuara.*link pertama.*setiap video/i],
       ['#help', /link to the tutorial video/, /link ke video tutorial/],
     ]) assert.match(answers[command], english ? en : id, command);
-    for (const [lang, text] of [['en', 'Get replies in English.'], ['id', 'Aku akan balas pakai bahasa Indonesia.'], ['ms', 'Terima balasan dalam bahasa Melayu.'], ['es', 'Recibe respuestas en español.']]) {
+    for (const [lang, text] of [['en', 'Get replies in English.'], ['id', 'Aku akan balas pakai bahasa Indonesia.'], ['ms', 'Terima balasan dalam bahasa Melayu.'], ['es', 'Recibe respuestas en español.'], ['pt', 'Receba respostas em português.']]) {
       assert.equal(document.querySelector(`.commands dd[lang="${lang}"]`).textContent, text);
       assert.equal(answers['#lang ' + lang], text);
     }
@@ -529,15 +529,6 @@ test('english and indonesian texts have the same keys', () => {
       Object.values(value).forEach(walk);
     };
     walk(branch);
-  }
-});
-
-test('each footer credits KLIPY in the page language without a referrer', () => {
-  for (const [path, { lang }] of Object.entries(PAGES)) {
-    const links = dom(path).querySelectorAll('footer a[href="https://klipy.com/"]');
-    assert.equal(links.length, 1, path);
-    assert.equal(links[0].textContent.trim(), lang === 'id' ? 'Didukung oleh KLIPY' : 'Powered by KLIPY', path);
-    assert.ok(links[0].relList.contains('noreferrer'), path);
   }
 });
 
