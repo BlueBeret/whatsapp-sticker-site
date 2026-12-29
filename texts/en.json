@@ -53,7 +53,7 @@
     },
     "lang": {
       "title": "Change the language",
-      "example": "#lang en\nen · English, id · Bahasa Indonesia, ms · Bahasa Melayu, es · Español"
+      "example": "#lang en\nen · English, id · Bahasa Indonesia, ms · Bahasa Melayu, es · Español, pt · Português"
     },
     "help": {
       "title": "Get quick help",
@@ -97,7 +97,6 @@
     "langShort": "ID",
     "channel": "WhatsApp channel",
     "x": "X (Twitter)",
-    "klipy": "Powered by KLIPY",
     "xLabel": "WhatsApp Sticker Bot on X",
     "offline": "The bot is offline. Replies may arrive later.",
     "unknown": "The bot status is unavailable.",

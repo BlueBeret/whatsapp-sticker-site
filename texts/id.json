@@ -53,7 +53,7 @@
     },
     "lang": {
       "title": "Ganti bahasa",
-      "example": "#lang id\nen · English, id · Bahasa Indonesia, ms · Bahasa Melayu, es · Español"
+      "example": "#lang id\nen · English, id · Bahasa Indonesia, ms · Bahasa Melayu, es · Español, pt · Português"
     },
     "help": {
       "title": "Lihat panduan singkat",
@@ -97,7 +97,6 @@
     "langShort": "EN",
     "channel": "Saluran WhatsApp",
     "x": "X (Twitter)",
-    "klipy": "Didukung oleh KLIPY",
     "xLabel": "WhatsApp Sticker Bot di X",
     "offline": "Bot offline. Balasan bisa datang nanti.",
     "unknown": "Status bot tidak tersedia.",
