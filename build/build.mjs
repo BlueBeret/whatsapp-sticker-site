@@ -34,7 +34,7 @@ const LOCALES = { en: 'en_US', id: 'id_ID' };
 const PLACEHOLDER = /\{\{([^{}]+)\}\}/g;
 const CONTENT_SENTINEL = '\u0000stickerweb-content\u0000';
 const FIRST_VIEW_LIMIT = 300000;
-const rows = [['s', 'audio', 'mute', 'cut', 'square'], ['nobg', 'brat', 'bratvid', 'meme'], ['lang', 'help', 'menu'], ['report', 'feedback']];
+const rows = [['s', 'audio', 'mute', 'cut', 'square'], ['nobg', 'brat', 'bratvid', 'meme'], ['extract-audio', 'lang', 'help', 'menu'], ['report', 'feedback']];
 const lessons = new Map(rows.flat().map(key => [key === 's' ? 'tutorial' : 'tutorial/' + key, key]));
 const MEDIA_NAMES = new Set([
   ...rows.flat().flatMap(key => [`lesson-${key}.mp4`, `lesson-${key}.jpg`]),
@@ -139,6 +139,7 @@ function fill(template, language, texts, vars, where, languageTexts = {}) {
 }
 
 function lessonLabel(key) {
+  if (key === 'extract-audio') return '#audio';
   return key === 'audio' ? 'Audio' : '#' + key;
 }
 
@@ -152,12 +153,12 @@ function lessonVars(key, lang, copy, mediaNames) {
     const current = key === command ? ' aria-current="page"' : '';
     const href = pagePath(command === 's' ? 'tutorial' : 'tutorial/' + command, lang);
     const icon = current ? 'M3 12l6 6 12-12' : 'M9 5l7 7-7 7';
-    return `<a href="${href}"${current}><b>${lessonLabel(command)}</b> <span>${escapeHtml(copy[command].title)}</span>
+    return `<a href="${href}"${current}><b>${escapeHtml(copy[command].label ?? lessonLabel(command))}</b> <span>${escapeHtml(copy[command].title)}</span>
       <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="${icon}"/></svg></a>`;
   }).join(''));
   return {
     label: lessonLabel(key),
-    length: key.length,
+    length: lessonLabel(key).replace('#', '').length,
     task: escapeHtml(entry.title),
     example: escapeHtml(entry.example).replace(/#[a-z]+(?: 3 8)?/g, '<strong>$&</strong>'),
     alias: entry.alias ? `<p class="alias">${escapeHtml(copy.alternative)} ${escapeHtml(entry.alias)}</p>` : '',
