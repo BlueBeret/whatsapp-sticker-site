@@ -303,7 +303,7 @@ test('the guide explains polls, video captions and commands in both languages', 
       [english ? 'Change a photo or video' : 'Ubah foto dan video', '#nobg', '#square #kotak', '#cut 3 8', '#mute #bisu'],
       [english ? 'Add text' : 'Tambah tulisan', '#meme', '#brat', '#bratvid'],
       [english ? 'Tools and help' : 'Alat dan bantuan', '#help', '#menu', '#toimg', '#dl #download', '#audio'],
-      [english ? 'Language' : 'Bahasa', '#lang en', '#lang id', '#lang ms', '#lang es'],
+      [english ? 'Language' : 'Bahasa', '#lang en', '#lang id', '#lang ms', '#lang es', '#lang pt'],
       ['', '#report', '#feedback'],
     ]);
     const examples = [...document.querySelectorAll('.commands dd code')].map(code => code.textContent);
