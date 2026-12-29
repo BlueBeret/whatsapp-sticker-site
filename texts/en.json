@@ -2,7 +2,7 @@
   "lessons": {
     "all": "All command videos",
     "stickers": "Stickers",
-    "helpGroup": "Help and settings",
+    "helpGroup": "Tools and help",
     "soon": "Video coming soon",
     "failed": "Video unavailable",
     "alternative": "Or",
@@ -12,8 +12,13 @@
       "alias": "#stiker"
     },
     "audio": {
+      "label": "+ Sound",
       "title": "Add your own sound",
       "example": "Reply to a voice note or audio file with a photo, video or sticker. In groups, send a photo or video with #s. The bot uses the first 30 seconds.\nYou can also reply with a link. In groups, use #s with the link. For a post with several items, choose one."
+    },
+    "extract-audio": {
+      "title": "Extract audio",
+      "example": "Send #audio with a video or link, or reply to a sound sticker.\n#audio #cut 3 8 keeps seconds 3–8."
     },
     "mute": {
       "title": "Remove sound",
@@ -233,6 +238,7 @@
     "bratvidExample": "#bratvid I need coffee",
     "download": "Get the file of a link. It also works as a reply to a sticker.",
     "downloadExample": "#dl https://example.org/video",
+    "extractAudio": "Send #audio with a video or link, or reply to a sound sticker. The bot uses the first link. You get the full audio from each video you select. Use #cut for a clip.",
     "admin": "Message the admin",
     "condition": "If enabled, you can message the admin.",
     "report": "Report a problem.",

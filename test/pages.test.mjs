@@ -302,14 +302,14 @@ test('the guide explains polls, video captions and commands in both languages', 
       ['', '#s #stiker'],
       [english ? 'Change a photo or video' : 'Ubah foto dan video', '#nobg', '#square #kotak', '#cut 3 8', '#mute #bisu'],
       [english ? 'Add text' : 'Tambah tulisan', '#meme', '#brat', '#bratvid'],
-      [english ? 'Tools and help' : 'Alat dan bantuan', '#help', '#menu', '#toimg', '#dl #download'],
+      [english ? 'Tools and help' : 'Alat dan bantuan', '#help', '#menu', '#toimg', '#dl #download', '#audio'],
       [english ? 'Language' : 'Bahasa', '#lang en', '#lang id', '#lang ms', '#lang es'],
       ['', '#report', '#feedback'],
     ]);
     const examples = [...document.querySelectorAll('.commands dd code')].map(code => code.textContent);
     assert.deepEqual(examples, english
-      ? ['#meme top text | bottom text', '#brat I need coffee', '#bratvid I need coffee', '#dl https://example.org/video', '#report The link does not work', '#feedback Please add sticker borders']
-      : ['#meme teks atas | teks bawah', '#brat aku capek', '#bratvid aku capek', '#dl https://contoh.com/video', '#report link ini gabisa min https://contoh.com', '#feedback min tambahin fitur dari link Instagram.']);
+      ? ['#meme top text | bottom text', '#brat I need coffee', '#bratvid I need coffee', '#dl https://example.org/video', '#audio #cut 3 8', '#report The link does not work', '#feedback Please add sticker borders']
+      : ['#meme teks atas | teks bawah', '#brat aku capek', '#bratvid aku capek', '#dl https://contoh.com/video', '#audio #cut 3 8', '#report link ini gabisa min https://contoh.com', '#feedback min tambahin fitur dari link Instagram.']);
     const answers = Object.fromEntries([...document.querySelectorAll('.commands > div')].map(row => [row.querySelector('dt code').textContent, row.querySelector('dd').textContent]));
     for (const [command, en, id] of [
       ['#cut 3 8', /Reply to a video.*30 seconds with sound, or 60 seconds without sound/, /Balas videonya.*30 detik dengan suara, atau 60 detik tanpa suara/],
@@ -320,6 +320,7 @@ test('the guide explains polls, video captions and commands in both languages', 
       ['#bratvid', /animated sticker.*one word at a time.*one letter at a time/, /stiker teks bergerak.*kata demi kata.*hurufnya muncul satu per satu/],
       ['#toimg', /^Reply to a sticker to get it as a picture\. An animated sticker becomes a video\.$/, /^Balas stiker untuk ambil gambarnya\. Stiker bergerak jadi video\.$/],
       ['#dl', /^Get the file of a link\. It also works as a reply to a sticker\./, /^Unduh file dari link\. Bisa juga untuk balas stiker\./],
+      ['#audio', /video.*link.*sound sticker.*first link.*each video/i, /video.*link.*stiker bersuara.*link pertama.*setiap video/i],
       ['#help', /link to the tutorial video/, /link ke video tutorial/],
     ]) assert.match(answers[command], english ? en : id, command);
     for (const [lang, text] of [['en', 'Get replies in English.'], ['id', 'Aku akan balas pakai bahasa Indonesia.'], ['ms', 'Terima balasan dalam bahasa Melayu.'], ['es', 'Recibe respuestas en español.']]) {
@@ -543,12 +544,12 @@ test('each footer credits KLIPY in the page language without a referrer', () => 
 const lessonRows = [
   ['#s', 'Audio', '#mute', '#cut', '#square'],
   ['#nobg', '#brat', '#bratvid', '#meme'],
-  ['#lang', '#help', '#menu'],
+  ['#audio', '#lang', '#help', '#menu'],
   ['#report', '#feedback'],
 ];
 const labels = lessonRows.flat();
 const tutorialPaths = INDEX.flatMap(home => labels.map(label => {
-  const key = label.replace('#', '').toLowerCase();
+  const key = label === '#audio' ? 'extract-audio' : label.replace('#', '').toLowerCase();
   return home + 'tutorial/' + (key === 's' ? '' : key + '/');
 }));
 
@@ -584,7 +585,8 @@ test('each lesson has a direct link and a localized poster without a video reque
       const links = [...document.querySelectorAll('.command-list a')];
       assert.deepEqual(links.map(link => link.href), paths);
       const rows = [...document.querySelectorAll('.command-list section div')];
-      assert.deepEqual(rows.map(row => [...row.querySelectorAll('a b')].map(b => b.textContent)), lessonRows);
+      const expected = lessonRows.map(row => row.map(label => label === 'Audio' ? (home === '/' ? '+ Sound' : '+ Suara') : label));
+      assert.deepEqual(rows.map(row => [...row.querySelectorAll('a b')].map(b => b.textContent)), expected);
       assert.deepEqual(links.filter(link => link.hasAttribute('aria-current')), [links[i]]);
       assert.equal(links[i].getAttribute('aria-current'), 'page');
       assert.equal(document.querySelector('.poster-name').textContent, labels[i]);
@@ -604,6 +606,19 @@ test('each lesson has a direct link and a localized poster without a video reque
   }
 });
 
+test('the #audio lesson uses a separate page and a placeholder for the video', () => {
+  for (const home of INDEX) {
+    const document = dom(home + 'tutorial/extract-audio/');
+    const lesson = document.querySelector('.lesson');
+    assert.equal(lesson.querySelector('.poster-name').textContent, '#audio');
+    assert.equal(lesson.querySelector('.lesson-notice').textContent, home === '/' ? 'Video coming soon' : 'Video segera hadir');
+    assert.match(lesson.querySelector('.lesson-example').textContent, /#audio #cut 3 8/);
+    assert.equal(lesson.querySelector('video'), null);
+    assert.equal(document.querySelector('a[aria-current] b').textContent, '#audio');
+    assert.equal(document.querySelector('.command-list a[href="' + home + 'tutorial/audio/"] b').textContent, home === '/' ? '+ Sound' : '+ Suara');
+  }
+});
+
 test('the Audio lesson explains both replies without a new command', () => {
   for (const home of INDEX) {
     const document = dom(home + 'tutorial/audio/');
@@ -613,7 +628,7 @@ test('the Audio lesson explains both replies without a new command', () => {
     assert.equal(document.querySelector('#lesson-title').textContent, title);
     assert.equal(document.querySelector('.site-header').dataset.offline, document.querySelector('#offline').textContent);
     assert.equal(document.querySelector('.alias'), null);
-    assert.doesNotMatch(document.body.textContent, /#audio|#sound/i);
+    assert.doesNotMatch(document.querySelector('.lesson').textContent, /#audio|#sound/i);
     const example = document.querySelector('.lesson-example');
     assert.match(example.textContent, english ? /voice note or audio file/ : /pesan suara atau file audio/);
     assert.match(example.textContent, english ? /first 30 seconds\.\nYou can also reply with a link/ : /30 detik pertama\.\nKamu juga bisa membalas dengan tautan/);
