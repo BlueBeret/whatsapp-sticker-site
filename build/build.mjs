@@ -34,7 +34,7 @@ const LOCALES = { en: 'en_US', id: 'id_ID' };
 const PLACEHOLDER = /\{\{([^{}]+)\}\}/g;
 const CONTENT_SENTINEL = '\u0000stickerweb-content\u0000';
 const FIRST_VIEW_LIMIT = 300000;
-const rows = [['s', 'audio', 'mute', 'cut', 'square'], ['nobg', 'brat', 'bratvid', 'meme'], ['extract-audio', 'lang', 'help', 'menu'], ['report', 'feedback']];
+const rows = [['s', 'audio', 'mute', 'cut', 'square'], ['nobg', 'brat', 'bratvid', 'meme'], ['dl', 'extract-audio', 'lang', 'help', 'menu'], ['report', 'feedback']];
 const lessons = new Map(rows.flat().map(key => [key === 's' ? 'tutorial' : 'tutorial/' + key, key]));
 const MEDIA_NAMES = new Set([
   ...rows.flat().flatMap(key => [`lesson-${key}.mp4`, `lesson-${key}.jpg`]),

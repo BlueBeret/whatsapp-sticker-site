@@ -16,6 +16,11 @@
       "title": "Add your own sound",
       "example": "Reply to a voice note or audio file with a photo, video or sticker. In groups, send a photo or video with #s. The bot uses the first 30 seconds.\nYou can also reply with a link. In groups, use #s with the link. For a post with several items, choose one."
     },
+    "dl": {
+      "title": "Download a file",
+      "example": "Type #dl before a public link and send the message.",
+      "alias": "#download"
+    },
     "extract-audio": {
       "title": "Extract audio",
       "example": "Send #audio with a video or link, or reply to a sound sticker.\n#audio #cut 3 8 keeps seconds 3–8."
