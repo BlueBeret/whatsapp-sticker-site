@@ -16,6 +16,11 @@
       "title": "Tambahkan suara sendiri",
       "example": "Balas pesan suara atau file audio dengan foto, video, atau stiker. Di grup, kirim foto atau video dengan keterangan #s. Bot memakai 30 detik pertama.\nKamu juga bisa membalas dengan tautan. Di grup, tulis #s bersama tautannya. Kalau ada beberapa pilihan, pilih satu."
     },
+    "dl": {
+      "title": "Unduh file",
+      "example": "Ketik #dl sebelum link publik, lalu kirim pesan.",
+      "alias": "#download"
+    },
     "extract-audio": {
       "title": "Ambil audio",
       "example": "Kirim #audio dengan video atau link, atau balas stiker bersuara.\n#audio #cut 3 8 untuk detik 3–8."

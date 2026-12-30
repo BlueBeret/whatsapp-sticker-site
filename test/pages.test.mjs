@@ -535,7 +535,7 @@ test('english and indonesian texts have the same keys', () => {
 const lessonRows = [
   ['#s', 'Audio', '#mute', '#cut', '#square'],
   ['#nobg', '#brat', '#bratvid', '#meme'],
-  ['#audio', '#lang', '#help', '#menu'],
+  ['#dl', '#audio', '#lang', '#help', '#menu'],
   ['#report', '#feedback'],
 ];
 const labels = lessonRows.flat();
@@ -597,6 +597,18 @@ test('each lesson has a direct link and a localized poster without a video reque
   }
 });
 
+test('the #dl lesson gives the link example and the #download alias', () => {
+  for (const home of INDEX) {
+    const lesson = dom(home + 'tutorial/dl/').querySelector('.lesson');
+    assert.equal(lesson.querySelector('#lesson-title').textContent, home === '/' ? 'Download a file' : 'Unduh file');
+    assert.equal(lesson.querySelector('.lesson-example').textContent, home === '/'
+      ? 'Type #dl before a public link and send the message.'
+      : 'Ketik #dl sebelum link publik, lalu kirim pesan.');
+    assert.equal(lesson.querySelector('.alias').textContent, home === '/' ? 'Or #download' : 'Atau #download');
+    assert.ok(!report.files.includes(home + 'tutorial/download/index.html'));
+  }
+});
+
 test('the #audio lesson uses a separate page and a placeholder for the video', () => {
   for (const home of INDEX) {
     const document = dom(home + 'tutorial/extract-audio/');
@@ -638,8 +650,10 @@ test('both languages use the same local recording and poster with versioned URLs
   copyFileSync(join(WEB, 'media', 'tutorial-en.mp4'), join(mediaDir, 'lesson-cut.mp4'));
   await assert.rejects(build(options), /Missing poster for #cut/);
   copyFileSync(join(WEB, 'media', 'tutorial.jpg'), join(mediaDir, 'lesson-cut.jpg'));
+  copyFileSync(join(WEB, 'media', 'tutorial-en.mp4'), join(mediaDir, 'lesson-dl.mp4'));
+  copyFileSync(join(WEB, 'media', 'tutorial.jpg'), join(mediaDir, 'lesson-dl.jpg'));
   const built = await build(options);
-  for (const key of ['cut', 'audio']) {
+  for (const key of ['cut', 'audio', 'dl']) {
     const paths = [];
     for (const home of INDEX) {
       const path = home + 'tutorial/' + key + '/';
